@@ -1,4 +1,5 @@
 
+import { activerRecherche } from "./recherche-vetements.js";
 import { renderFicheVetement } from "./fiche-vetement.js";
 
 import {
@@ -96,10 +97,11 @@ export function renderDressing(app) {
             </div>
 
             <input class="dressing-search"
-                   type="search"
-                   placeholder="Rechercher un vêtement..."
-                   aria-label="Rechercher un vêtement"
-                   disabled>
+       type="search"
+       placeholder="Rechercher un vêtement..."
+       aria-label="Rechercher un vêtement">
+
+<div class="dressing-search-results" hidden></div>
 
             <div class="dressing-grid">
 
@@ -133,7 +135,31 @@ export function renderDressing(app) {
 
             </div>
 
-        `;
+                `;
+
+        activerRecherche(
+
+            container,
+
+            categories,
+
+            {
+
+                onEdit: vetement => {
+
+                    showForm(vetement.categorie, vetement);
+
+                },
+
+                onDelete: async vetement => {
+
+                    await supprimerVetement(vetement.id);
+
+                }
+
+            }
+
+        );
 
     }
 
