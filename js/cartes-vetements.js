@@ -5,7 +5,8 @@ import { chargerPhotos } from "./gestion-vetements.js";
 
 export async function afficherCartesVetements(
     contenu,
-    vetements
+    vetements,
+    actions = {}
 ) {
 
     contenu.innerHTML = "";
@@ -136,7 +137,77 @@ export async function afficherCartesVetements(
         }
 
 
-        carte.appendChild(details);
+                carte.appendChild(details);
+
+        const boutons = document.createElement("div");
+
+        boutons.className = "vetement-actions";
+
+
+        // Bouton Modifier
+
+        const modifier = document.createElement("button");
+
+        modifier.type = "button";
+
+        modifier.className = "modifier-vetement";
+
+        modifier.textContent = "Modifier";
+
+        modifier.addEventListener("click", () => {
+
+            actions.onEdit?.(vetement);
+
+        });
+
+        boutons.appendChild(modifier);
+
+
+        // Bouton Supprimer
+
+        const supprimer = document.createElement("button");
+
+        supprimer.type = "button";
+
+        supprimer.className = "supprimer-vetement";
+
+        supprimer.textContent = "Supprimer";
+
+        supprimer.addEventListener("click", async () => {
+
+            if (!actions.onDelete) return;
+
+            const confirmation = confirm(
+                "Supprimer définitivement ce vêtement ?"
+            );
+
+            if (!confirmation) return;
+
+            supprimer.disabled = true;
+
+            modifier.disabled = true;
+
+            try {
+
+                await actions.onDelete(vetement);
+
+            } catch (error) {
+
+                console.error(error);
+
+                alert("Impossible de supprimer ce vêtement.");
+
+                supprimer.disabled = false;
+
+                modifier.disabled = false;
+
+            }
+
+        });
+
+        boutons.appendChild(supprimer);
+
+        carte.appendChild(boutons);
 
         grille.appendChild(carte);
 
