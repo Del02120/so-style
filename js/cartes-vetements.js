@@ -186,6 +186,7 @@ export async function afficherCartesVetements(
             supprimer.disabled = true;
 
             modifier.disabled = true;
+                        dupliquer.disabled = true;
 
             try {
 
@@ -200,12 +201,36 @@ export async function afficherCartesVetements(
                 supprimer.disabled = false;
 
                 modifier.disabled = false;
+                                dupliquer.disabled = false;
 
             }
 
         });
 
-        boutons.appendChild(supprimer);
+                boutons.appendChild(supprimer);
+
+
+        // Bouton Dupliquer
+
+        const dupliquer = document.createElement("button");
+
+        dupliquer.type = "button";
+
+        dupliquer.className = "dupliquer-vetement";
+
+        dupliquer.textContent = "Dupliquer";
+
+        dupliquer.addEventListener("click", () => {
+
+            actions.onDuplicate?.(vetement);
+
+        });
+
+        if (actions.onDuplicate) {
+
+            boutons.appendChild(dupliquer);
+
+        }
 
         carte.appendChild(boutons);
 
