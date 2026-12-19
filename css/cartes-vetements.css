@@ -135,3 +135,16 @@
     opacity: 0.5;
     cursor: wait;
 }
+.dupliquer-vetement {
+    background: #f0e5ed;
+    color: #805970;
+}
+
+.vetement-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.vetement-details {
+    flex: 1;
+}
