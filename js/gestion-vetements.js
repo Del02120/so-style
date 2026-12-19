@@ -5,7 +5,21 @@ import { compresserPhoto } from "./photos.js";
 const TABLE = "sostyle_vetements";
 
 const BUCKET = "sostyle-photos";
+const cachePhotos = new Map();
 
+let generationCache = 0;
+
+supabase.auth.onAuthStateChange(event => {
+
+    if (event === "SIGNED_OUT") {
+
+        cachePhotos.clear();
+
+        generationCache++;
+
+    }
+
+});
 
 // Enregistrer un nouveau vêtement
 
@@ -167,41 +181,98 @@ export async function chargerVetements(categorie = null) {
 
 export async function chargerPhotos(vetements) {
 
-    const chemins = vetements
-        .map(vetement => vetement.photo_path)
-        .filter(Boolean);
+    const chemins = [...new Set(
 
-    if (chemins.length === 0) {
+        vetements
+            .map(vetement => vetement.photo_path)
+            .filter(Boolean)
 
-        return {};
+    )];
+
+    const resultat = {};
+
+    const manquants = [];
+
+    const maintenant = Date.now();
+
+    const generation = generationCache;
+
+
+    // Réutiliser les liens encore valides
+
+    chemins.forEach(chemin => {
+
+        const cache = cachePhotos.get(chemin);
+
+        if (cache && cache.expiration > maintenant) {
+
+            resultat[chemin] = cache.url;
+
+        } else {
+
+            cachePhotos.delete(chemin);
+
+            manquants.push(chemin);
+
+        }
+
+    });
+
+
+    // Récupérer uniquement les liens manquants
+
+    for (let i = 0; i < manquants.length; i += 100) {
+
+        const lot = manquants.slice(i, i + 100);
+
+        const expiration = Date.now() + 45 * 60 * 1000;
+
+        const { data, error } = await supabase.storage
+            .from(BUCKET)
+            .createSignedUrls(lot, 3600);
+
+        if (error) throw error;
+
+        if (generation !== generationCache) return {};
+
+        (data || []).forEach(photo => {
+
+            if (!photo.signedUrl) return;
+
+            resultat[photo.path] = photo.signedUrl;
+
+            cachePhotos.set(photo.path, {
+
+                url: photo.signedUrl,
+
+                expiration: expiration
+
+            });
+
+        });
 
     }
 
-    const { data, error } = await supabase.storage
-        .from(BUCKET)
-        .createSignedUrls(chemins, 3600);
 
-    if (error) throw error;
+    // Limiter la taille du cache
 
-    return Object.fromEntries(
+    while (cachePhotos.size > 1000) {
 
-        (data || [])
-            .filter(photo => photo.signedUrl)
-            .map(photo => [
-                photo.path,
-                photo.signedUrl
-            ])
+        cachePhotos.delete(
+            cachePhotos.keys().next().value
+        );
 
-    );
+    }
+
+    return resultat;
 
 }
-
 // Retirer une ancienne photo du stockage
 
 async function retirerPhoto(chemin) {
 
     if (!chemin) return;
-
+    cachePhotos.delete(chemin);
     const { error } = await supabase.storage
         .from(BUCKET)
         .remove([chemin]);
