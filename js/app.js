@@ -3,6 +3,8 @@ const app = document.getElementById("app");
 
 const homeContent = app.innerHTML;
 
+const mobile = window.matchMedia("(max-width: 700px)");
+
 const univers = {
     sport: "Sport",
     hiver: "Hiver",
@@ -10,98 +12,172 @@ const univers = {
 };
 
 const rubriques = {
-    dressing: { nom: "Mon dressing", icone: "👚" },
-    tenues: { nom: "Mes tenues", icone: "✨" },
-    planning: { nom: "Mon planning", icone: "📅" },
-    historique: { nom: "Mon historique", icone: "🕰️" }
+    dressing: {
+        nom: "Mon dressing",
+        icone: "dressing"
+    },
+    tenues: {
+        nom: "Mes tenues",
+        icone: "tenues"
+    },
+    planning: {
+        nom: "Mon planning",
+        icone: "planning"
+    },
+    historique: {
+        nom: "Mon historique",
+        icone: "historique"
+    }
 };
 
-let universActuel = null;
+let universOuvert = "sport";
 
-// Afficher l'accueil
+// Génération des icônes
 
-function showHome() {
-    universActuel = null;
-    app.innerHTML = homeContent;
+function icon(name, classe = "menu-icon") {
+
+    return `
+        <svg class="${classe}" aria-hidden="true">
+            <use href="#icon-${name}"/>
+        </svg>
+    `;
 }
 
-// Afficher un univers
+// Génération des menus
 
-function showUnivers(id) {
+function renderMenus() {
 
-    if (!Object.hasOwn(univers, id)) return;
+    Object.keys(univers).forEach(id => {
 
-    universActuel = id;
+        const panel = document.getElementById(`panel-${id}`);
 
-    if (id !== "sport") {
-        app.innerHTML = `
-            <button data-action="home">← Accueil</button>
+        if (!panel) return;
 
-            <h2>${univers[id]}</h2>
+        panel.innerHTML = Object.entries(rubriques)
+            .map(([key, rubrique]) => `
 
-            <p>Cet univers sera aménagé prochainement.</p>
-        `;
-        return;
-    }
+                <button class="menu-button"
+                        data-rubrique="${key}"
+                        data-univers="${id}"
+                        ${id !== "sport" ? "disabled" : ""}>
 
-    app.innerHTML = `
-        <button data-action="home">← Accueil</button>
+                    ${icon(rubrique.icone)}
 
-        <h2>Mon univers Sport</h2>
-
-        <div class="univers-grid">
-            ${Object.entries(rubriques).map(([id, rubrique]) => `
-                <button class="univers-card sport"
-                        data-rubrique="${id}">
-                    <span class="univers-icon">
-                        ${rubrique.icone}
-                    </span>
                     <span>${rubrique.nom}</span>
+
+                    ${icon("chevron", "menu-arrow")}
+
                 </button>
-            `).join("")}
-        </div>
-    `;
+
+            `).join("");
+
+    });
+
+    syncAccordions();
+
+}
+
+// Gestion de l'affichage Mac / iPhone
+
+function syncAccordions() {
+
+    app.querySelectorAll(".univers-card").forEach(card => {
+
+        const button = card.querySelector("[data-toggle]");
+
+        if (!button) return;
+
+        const id = button.dataset.toggle;
+
+        const ouvert = !mobile.matches || universOuvert === id;
+
+        card.classList.toggle("is-open", ouvert);
+
+        button.setAttribute("aria-expanded", String(ouvert));
+
+        button.disabled = !mobile.matches;
+
+    });
+
+}
+
+// Déplier ou replier un univers
+
+function toggleUnivers(id) {
+
+    if (!mobile.matches) return;
+
+    universOuvert = universOuvert === id ? null : id;
+
+    syncAccordions();
+
+}
+
+// Retour à l'accueil
+
+function showHome() {
+
+    app.innerHTML = homeContent;
+
+    renderMenus();
+
 }
 
 // Afficher une rubrique
 
-function showRubrique(id) {
+function showRubrique(universId, rubriqueId) {
 
-    const rubrique = rubriques[id];
+    if (universId !== "sport") return;
+
+    const rubrique = rubriques[rubriqueId];
 
     if (!rubrique) return;
 
     app.innerHTML = `
-        <button data-action="univers">← Sport</button>
 
-        <h2>${rubrique.icone} ${rubrique.nom}</h2>
+        <button class="back-button" data-action="home">
+            ← Accueil
+        </button>
+
+        <h2>${rubrique.nom}</h2>
 
         <p>Cette rubrique sera bientôt disponible.</p>
+
     `;
+
 }
 
-// Gestion des boutons
+// Gestion des clics
 
-app.addEventListener("click", (event) => {
+app.addEventListener("click", event => {
 
     const button = event.target.closest("button");
 
-    if (!button) return;
+    if (!button || button.disabled) return;
 
-    if (button.dataset.univers) {
-        showUnivers(button.dataset.univers);
-    }
+    if (button.dataset.toggle) {
 
-    else if (button.dataset.rubrique) {
-        showRubrique(button.dataset.rubrique);
-    }
+        toggleUnivers(button.dataset.toggle);
 
-    else if (button.dataset.action === "home") {
+    } else if (button.dataset.rubrique) {
+
+        showRubrique(
+            button.dataset.univers,
+            button.dataset.rubrique
+        );
+
+    } else if (button.dataset.action === "home") {
+
         showHome();
-    }
 
-    else if (button.dataset.action === "univers") {
-        showUnivers(universActuel || "sport");
     }
 
 });
+
+// Adaptation lors du changement de taille de l'écran
+
+mobile.addEventListener("change", syncAccordions);
+
+// Initialisation
+
+renderMenus();
