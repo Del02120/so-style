@@ -1,4 +1,7 @@
 
+import { renderFicheVetement } from "./fiche-vetement.js";
+
+import { enregistrerVetement } from "./gestion-vetements.js";
 const groupes = [
 
     {
@@ -77,9 +80,9 @@ export function renderDressing(app) {
 
                 <h2>Mon dressing</h2>
 
-                <button class="add-button" disabled>
-                    + Ajouter
-                </button>
+                <button class="add-button" data-add>
+    + Ajouter
+</button>
 
             </div>
 
@@ -143,9 +146,9 @@ export function renderDressing(app) {
 
                 <h2>${categorie.nom}</h2>
 
-                <button class="add-button" disabled>
-                    + Ajouter
-                </button>
+                <button class="add-button" data-add="${id}">
+    + Ajouter
+</button>
 
             </div>
 
@@ -161,6 +164,103 @@ export function renderDressing(app) {
 
     }
 
+    function showForm(categorieId = "") {
+
+        renderFicheVetement(
+
+            container,
+
+            categories,
+
+            categorieId,
+
+            () => {
+
+                if (categorieId) {
+
+                    showCategory(categorieId);
+
+                } else {
+
+                    showCategories();
+
+                }
+
+            },
+
+            async vetement => {
+
+                const form = container.querySelector(
+                    "#fiche-vetement"
+                );
+
+                const bouton = form.querySelector(
+                    ".save-vetement"
+                );
+
+                const retour = container.querySelector(
+                    "#annuler-fiche"
+                );
+
+                if (bouton.disabled) return;
+
+                bouton.disabled = true;
+
+                retour.disabled = true;
+
+                bouton.textContent = "Enregistrement...";
+
+                let message = form.querySelector(
+                    ".message-enregistrement"
+                );
+
+                if (!message) {
+
+                    message = document.createElement("p");
+
+                    message.className =
+                        "message-enregistrement";
+
+                    message.setAttribute("role", "status");
+
+                    form.appendChild(message);
+
+                }
+
+                message.textContent = "";
+
+                try {
+
+                    await enregistrerVetement(vetement);
+
+                    if (container.isConnected) {
+
+                        showCategory(vetement.categorie);
+
+                    }
+
+                } catch (error) {
+
+                    message.textContent =
+                        error.message ||
+                        "Impossible d'enregistrer ce vêtement.";
+
+                } finally {
+
+                    bouton.disabled = false;
+
+                    retour.disabled = false;
+
+                    bouton.textContent = "Enregistrer";
+
+                }
+
+            }
+
+        );
+
+    }
+    
     // Navigation interne
 
     container.addEventListener("click", event => {
@@ -169,10 +269,13 @@ export function renderDressing(app) {
 
         if (!button || button.disabled) return;
 
-        if (button.dataset.category) {
+                if (button.hasAttribute("data-add")) {
+
+            showForm(button.dataset.add || "");
+
+        } else if (button.dataset.category) {
 
             showCategory(button.dataset.category);
-
         } else if (button.hasAttribute("data-dressing-home")) {
 
             showCategories();
