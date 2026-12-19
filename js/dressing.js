@@ -1,7 +1,14 @@
 
 import { renderFicheVetement } from "./fiche-vetement.js";
 
-import { enregistrerVetement } from "./gestion-vetements.js";
+import {
+    enregistrerVetement,
+    chargerVetements
+} from "./gestion-vetements.js";
+
+import {
+    afficherCartesVetements
+} from "./cartes-vetements.js";
 const groupes = [
 
     {
@@ -130,7 +137,7 @@ export function renderDressing(app) {
 
     // Page d'une catégorie
 
-    function showCategory(id) {
+        async function showCategory(id) {
 
         const categorie = categories.find(c => c.id === id);
 
@@ -147,20 +154,46 @@ export function renderDressing(app) {
                 <h2>${categorie.nom}</h2>
 
                 <button class="add-button" data-add="${id}">
-    + Ajouter
-</button>
+                    + Ajouter
+                </button>
 
             </div>
 
-            <div class="dressing-empty">
+            <div class="vetements-contenu">
 
-                ${icon("dressing")}
-
-                <p>Aucun vêtement pour le moment.</p>
+                <p>Chargement des vêtements...</p>
 
             </div>
 
         `;
+
+        const contenu = container.querySelector(
+            ".vetements-contenu"
+        );
+
+        try {
+
+            const vetements = await chargerVetements(id);
+
+            if (!container.contains(contenu)) return;
+
+            if (!container.isConnected) return;
+
+            await afficherCartesVetements(
+                contenu,
+                vetements
+            );
+
+        } catch (error) {
+
+            if (!container.contains(contenu)) return;
+
+            contenu.textContent =
+                "Impossible de charger les vêtements.";
+
+            console.error(error);
+
+        }
 
     }
 
