@@ -1,0 +1,124 @@
+.fiche-vetement {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 20px;
+    background: white;
+    color: #333;
+    border-radius: 20px;
+    box-sizing: border-box;
+}
+
+.fiche-vetement > label,
+.couleurs-fieldset legend {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.fiche-vetement > input,
+.fiche-vetement select,
+.fiche-vetement textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dedede;
+    border-radius: 12px;
+    background: #fafafa;
+    color: #333;
+    font-family: inherit;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.fiche-vetement textarea {
+    resize: vertical;
+}
+
+.couleurs-fieldset {
+    border: none;
+    padding: 0;
+    margin: 8px 0;
+    min-width: 0;
+}
+
+.palette-couleurs {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.choix-couleur {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    text-align: center;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.choix-couleur input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.pastille-couleur {
+    display: block;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #d5d5d5;
+    border-radius: 50%;
+    box-sizing: border-box;
+    transition: transform 0.15s;
+}
+
+.choix-couleur input:checked + .pastille-couleur {
+    outline: 2px solid #555;
+    outline-offset: 3px;
+    transform: scale(1.05);
+}
+
+.choix-couleur input:focus-visible + .pastille-couleur {
+    outline: 2px dashed #555;
+    outline-offset: 5px;
+}
+
+.choix-couleur input:checked ~ span:last-child {
+    font-weight: 700;
+}
+
+.save-vetement {
+    padding: 14px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 14px;
+    background: #526b80;
+    color: white;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+
+    .fiche-vetement {
+        padding: 15px;
+    }
+
+    .palette-couleurs {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px 5px;
+    }
+
+    .pastille-couleur {
+        width: 34px;
+        height: 34px;
+    }
+
+}
