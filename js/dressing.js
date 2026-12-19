@@ -3,7 +3,9 @@ import { renderFicheVetement } from "./fiche-vetement.js";
 
 import {
     enregistrerVetement,
-    chargerVetements
+    chargerVetements,
+    modifierVetement,
+    supprimerVetement
 } from "./gestion-vetements.js";
 
 import {
@@ -179,9 +181,35 @@ export function renderDressing(app) {
 
             if (!container.isConnected) return;
 
-            await afficherCartesVetements(
+                        await afficherCartesVetements(
+
                 contenu,
-                vetements
+
+                vetements,
+
+                {
+
+                    onEdit: vetement => {
+
+                        showForm(id, vetement);
+
+                    },
+
+                    onDelete: async vetement => {
+
+                        await supprimerVetement(vetement.id);
+
+                        if (container.isConnected &&
+                            container.contains(contenu)) {
+
+                            await showCategory(id);
+
+                        }
+
+                    }
+
+                }
+
             );
 
         } catch (error) {
@@ -197,7 +225,7 @@ export function renderDressing(app) {
 
     }
 
-    function showForm(categorieId = "") {
+        function showForm(categorieId = "", vetementExistant = null) {
 
         renderFicheVetement(
 
@@ -264,7 +292,18 @@ export function renderDressing(app) {
 
                 try {
 
-                    await enregistrerVetement(vetement);
+                                        if (vetementExistant) {
+
+                        await modifierVetement(
+                            vetementExistant.id,
+                            vetement
+                        );
+
+                    } else {
+
+                        await enregistrerVetement(vetement);
+
+                    }
 
                     if (container.isConnected) {
 
@@ -284,11 +323,13 @@ export function renderDressing(app) {
 
                     retour.disabled = false;
 
-                    bouton.textContent = "Enregistrer";
+                                        bouton.textContent = "Enregistrer";
 
                 }
 
-            }
+            },
+
+            vetementExistant
 
         );
 
