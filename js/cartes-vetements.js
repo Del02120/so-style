@@ -1,6 +1,6 @@
 import { couleurs } from "./couleurs.js";
 
-import { chargerPhotos } from "./gestion-vetements.js";
+import { chargerPhotos } from "./gestion-vetements.js?v=2";
 
 
 export async function afficherCartesVetements(
