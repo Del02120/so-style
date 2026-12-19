@@ -5,11 +5,31 @@ export function renderFicheVetement(
     categories,
     categorieId,
     onCancel,
-    onSave,
-    vetementExistant = null
+        onSave,
+    vetementExistant = null,
+    options = {}
 ) {
 
-    const modification = Boolean(vetementExistant);
+    const duplication = Boolean(options.duplication);
+
+    const modification =
+        Boolean(vetementExistant) && !duplication;
+
+    if (duplication && vetementExistant) {
+
+        vetementExistant = {
+
+            ...vetementExistant,
+
+            couleur: "",
+
+            couleur_secondaire: "",
+
+            photo_path: null
+
+        };
+
+    }
 
     const categorieSelectionnee =
         vetementExistant?.categorie || categorieId;
@@ -26,9 +46,11 @@ export function renderFicheVetement(
         <div class="dressing-header">
 
             <h2>
-                ${modification
-                    ? "Modifier un vêtement"
-                    : "Ajouter un vêtement"}
+                ${duplication
+    ? "Ajouter une autre couleur"
+    : modification
+        ? "Modifier un vêtement"
+        : "Ajouter un vêtement"}
             </h2>
 
         </div>
@@ -148,11 +170,24 @@ export function renderFicheVetement(
             ` : ""}
 
             <button type="submit"
-                    class="save-vetement">
+        class="save-vetement"
+        value="simple">
 
-                Enregistrer
+    Enregistrer
 
-            </button>
+</button>
+
+${!modification && options.serie ? `
+
+    <button type="submit"
+            class="save-vetement save-serie"
+            value="serie">
+
+        Enregistrer et ajouter une autre couleur
+
+    </button>
+
+` : ""}
 
         </form>
 
@@ -260,7 +295,10 @@ export function renderFicheVetement(
 
             };
 
-            onSave(vetement);
+           onSave(
+    vetement,
+    event.submitter?.value === "serie"
+);
 
         });
 
