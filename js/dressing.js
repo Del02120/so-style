@@ -150,7 +150,15 @@ export function renderDressing(app) {
                     showForm(vetement.categorie, vetement);
 
                 },
+                onDuplicate: vetement => {
 
+                    showForm(
+                        vetement.categorie,
+                        vetement,
+                        true
+                    );
+
+                },
                 onDelete: async vetement => {
 
                     await supprimerVetement(vetement.id);
