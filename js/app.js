@@ -125,13 +125,52 @@ function showHome() {
 
 // Afficher une rubrique
 
-function showRubrique(universId, rubriqueId) {
+
+async function showRubrique(universId, rubriqueId) {
 
     if (universId !== "sport") return;
 
     const rubrique = rubriques[rubriqueId];
 
     if (!rubrique) return;
+
+    // Chargement du dressing à la demande
+
+    if (rubriqueId === "dressing") {
+
+        app.innerHTML = `
+            <button class="back-button" data-action="home">
+                ← Accueil
+            </button>
+            <p id="dressing-loading">Chargement du dressing...</p>
+        `;
+
+        const loading = document.getElementById("dressing-loading");
+
+        try {
+
+            const module = await import("./dressing.js?v=1");
+
+            if (!app.contains(loading)) return;
+
+            module.renderDressing(app);
+
+        } catch (error) {
+
+            console.error(error);
+
+            if (!app.contains(loading)) return;
+
+            loading.textContent =
+                "Impossible de charger le dressing. Réessaie depuis l'accueil.";
+
+        }
+
+        return;
+
+    }
+
+    // Autres rubriques
 
     app.innerHTML = `
 
@@ -146,6 +185,7 @@ function showRubrique(universId, rubriqueId) {
     `;
 
 }
+
 
 // Gestion des clics
 
