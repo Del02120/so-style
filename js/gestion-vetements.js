@@ -121,28 +121,47 @@ export async function enregistrerVetement(vetement) {
 
 export async function chargerVetements(categorie = null) {
 
-    let requete = supabase
-        .from(TABLE)
-        .select("*")
-        .eq("univers", "sport")
-        .order("created_at", {
-            ascending: false
-        });
+    const resultat = [];
 
-    if (categorie) {
+    const taillePage = 500;
 
-        requete = requete.eq("categorie", categorie);
+    let debut = 0;
+
+    while (true) {
+
+        let requete = supabase
+            .from(TABLE)
+            .select("*")
+            .eq("univers", "sport")
+            .order("created_at", {
+                ascending: false
+            })
+            .order("id")
+            .range(debut, debut + taillePage - 1);
+
+        if (categorie) {
+
+            requete = requete.eq("categorie", categorie);
+
+        }
+
+        const { data, error } = await requete;
+
+        if (error) throw error;
+
+        const page = data || [];
+
+        resultat.push(...page);
+
+        if (page.length < taillePage) break;
+
+        debut += taillePage;
 
     }
 
-    const { data, error } = await requete;
-
-    if (error) throw error;
-
-    return data || [];
+    return resultat;
 
 }
-
 
 // Obtenir les liens temporaires des photos privées
 
