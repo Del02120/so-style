@@ -251,7 +251,11 @@ export function renderDressing(app) {
 
     }
 
-        function showForm(categorieId = "", vetementExistant = null) {
+            function showForm(
+        categorieId = "",
+        vetementExistant = null,
+        duplication = false
+    ) {
 
         renderFicheVetement(
 
@@ -275,23 +279,29 @@ export function renderDressing(app) {
 
             },
 
-            async vetement => {
+            async (vetement, serie) => {
 
                 const form = container.querySelector(
                     "#fiche-vetement"
                 );
 
-                const bouton = form.querySelector(
-                    ".save-vetement"
-                );
+                const boutons = [...form.querySelectorAll(
+                    'button[type="submit"]'
+                )];
+
+                if (boutons.some(b => b.disabled)) return;
+
+                const bouton = boutons.find(
+                    b => b.value === (serie ? "serie" : "simple")
+                ) || boutons[0];
+
+                const texteInitial = bouton.textContent;
 
                 const retour = container.querySelector(
                     "#annuler-fiche"
                 );
 
-                if (bouton.disabled) return;
-
-                bouton.disabled = true;
+                boutons.forEach(b => b.disabled = true);
 
                 retour.disabled = true;
 
@@ -318,20 +328,57 @@ export function renderDressing(app) {
 
                 try {
 
-                                        if (vetementExistant) {
+                    let enregistre;
 
-                        await modifierVetement(
+                    if (vetementExistant && !duplication) {
+
+                        enregistre = await modifierVetement(
                             vetementExistant.id,
                             vetement
                         );
 
                     } else {
 
-                        await enregistrerVetement(vetement);
+                        enregistre = await enregistrerVetement(
+                            vetement
+                        );
 
                     }
 
-                    if (container.isConnected) {
+                    if (!container.isConnected ||
+                        !container.contains(form)) return;
+
+                    if (serie) {
+
+                        showForm(
+                            vetement.categorie,
+                            enregistre,
+                            true
+                        );
+
+                        const confirmation =
+                            document.createElement("p");
+
+                        confirmation.className =
+                            "message-enregistrement";
+
+                        confirmation.setAttribute(
+                            "role",
+                            "status"
+                        );
+
+                        confirmation.textContent =
+                            "✓ Vêtement enregistré ! Ajoute la couleur suivante.";
+
+                        container.querySelector("#fiche-vetement")
+                            .prepend(confirmation);
+
+                        container.querySelector("h2")
+                            ?.scrollIntoView({
+                                block: "start"
+                            });
+
+                    } else {
 
                         showCategory(vetement.categorie);
 
@@ -345,17 +392,22 @@ export function renderDressing(app) {
 
                 } finally {
 
-                    bouton.disabled = false;
+                    boutons.forEach(b => b.disabled = false);
 
                     retour.disabled = false;
 
-                                        bouton.textContent = "Enregistrer";
+                    bouton.textContent = texteInitial;
 
                 }
 
             },
 
-            vetementExistant
+            vetementExistant,
+
+            {
+                duplication: duplication,
+                serie: true
+            }
 
         );
 
