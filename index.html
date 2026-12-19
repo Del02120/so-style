@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="theme-color" content="#D99AB5">
+    <meta name="theme-color" content="#FAF6F0">
     <meta name="apple-mobile-web-app-capable" content="yes">
 
     <title>So’Style</title>
@@ -15,10 +15,57 @@
 
 <body>
 
+    <!-- Bibliothèque des icônes -->
+
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="0" height="0"
+         style="position:absolute"
+         aria-hidden="true">
+
+        <symbol id="icon-sport" viewBox="0 0 24 24">
+            <path d="M8 3 3 6 1 11 6 13 7 10V21H17V10L18 13 23 11 21 6 16 3C16 7 8 7 8 3Z"/>
+        </symbol>
+
+        <symbol id="icon-hiver" viewBox="0 0 24 24">
+            <path d="M12 2V22M3.3 7 20.7 17M3.3 17 20.7 7M9 4 12 7 15 4M9 20 12 17 15 20M3 10 7 9 6 5M21 14 17 15 18 19M3 14 7 15 6 19M21 10 17 9 18 5"/>
+        </symbol>
+
+        <symbol id="icon-ete" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2V4M12 20V22M2 12H4M20 12H22M5 5 7 7M17 17 19 19M5 19 7 17M17 7 19 5"/>
+        </symbol>
+
+        <symbol id="icon-dressing" viewBox="0 0 24 24">
+            <path d="M9 6A3 3 0 1 1 12 9V11L2 17A2 2 0 0 0 3 20H21A2 2 0 0 0 22 17L12 11"/>
+        </symbol>
+
+        <symbol id="icon-tenues" viewBox="0 0 24 24">
+            <path d="M12 2 2 7 12 12 22 7 12 2ZM2 12 12 17 22 12M2 17 12 22 22 17"/>
+        </symbol>
+
+        <symbol id="icon-planning" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="16" rx="2"/>
+            <path d="M7 2V8M17 2V8M3 11H21M7 15H9M13 15H15M7 18H9"/>
+        </symbol>
+
+        <symbol id="icon-historique" viewBox="0 0 24 24">
+            <path d="M3 12A9 9 0 1 1 6 19M3 5V12H10M12 7V12L16 14"/>
+        </symbol>
+
+        <symbol id="icon-chevron" viewBox="0 0 24 24">
+            <path d="m6 9 6 6 6-6"/>
+        </symbol>
+
+    </svg>
+
+    <!-- En-tête -->
+
     <header class="app-header">
         <h1>So’Style</h1>
         <p>Mon dressing numérique</p>
     </header>
+
+    <!-- Contenu principal -->
 
     <main id="app">
 
@@ -26,20 +73,80 @@
 
             <div class="univers-grid">
 
-                <button class="univers-card sport" data-univers="sport">
-                    <span class="univers-icon">👟</span>
-                    <h2>Sport</h2>
-                </button>
+                <!-- SPORT -->
 
-                <button class="univers-card hiver" data-univers="hiver">
-                    <span class="univers-icon">🧥</span>
-                    <h2>Hiver</h2>
-                </button>
+                <article class="univers-card sport is-open">
 
-                <button class="univers-card ete" data-univers="ete">
-                    <span class="univers-icon">👗</span>
-                    <h2>Été</h2>
-                </button>
+                    <button class="univers-header"
+                            data-toggle="sport"
+                            aria-expanded="true"
+                            aria-controls="panel-sport">
+
+                        <svg class="univers-icon">
+                            <use href="#icon-sport"/>
+                        </svg>
+
+                        <span>Sport</span>
+
+                        <svg class="chevron">
+                            <use href="#icon-chevron"/>
+                        </svg>
+
+                    </button>
+
+                    <div class="univers-menu" id="panel-sport"></div>
+
+                </article>
+
+                <!-- HIVER -->
+
+                <article class="univers-card hiver">
+
+                    <button class="univers-header"
+                            data-toggle="hiver"
+                            aria-expanded="false"
+                            aria-controls="panel-hiver">
+
+                        <svg class="univers-icon">
+                            <use href="#icon-hiver"/>
+                        </svg>
+
+                        <span>Hiver</span>
+
+                        <svg class="chevron">
+                            <use href="#icon-chevron"/>
+                        </svg>
+
+                    </button>
+
+                    <div class="univers-menu" id="panel-hiver"></div>
+
+                </article>
+
+                <!-- ÉTÉ -->
+
+                <article class="univers-card ete">
+
+                    <button class="univers-header"
+                            data-toggle="ete"
+                            aria-expanded="false"
+                            aria-controls="panel-ete">
+
+                        <svg class="univers-icon">
+                            <use href="#icon-ete"/>
+                        </svg>
+
+                        <span>Été</span>
+
+                        <svg class="chevron">
+                            <use href="#icon-chevron"/>
+                        </svg>
+
+                    </button>
+
+                    <div class="univers-menu" id="panel-ete"></div>
+
+                </article>
 
             </div>
 
