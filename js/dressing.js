@@ -220,6 +220,11 @@ export function renderDressing(app) {
                         showForm(id, vetement);
 
                     },
+                                        onDuplicate: vetement => {
+
+                        showForm(id, vetement, true);
+
+                    },
 
                     onDelete: async vetement => {
 
