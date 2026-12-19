@@ -1,0 +1,181 @@
+
+/* En-tête du dressing */
+
+.dressing-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 24px 0 20px;
+}
+
+.dressing-header h2 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--taupe);
+}
+
+/* Bouton Ajouter */
+
+.add-button {
+    padding: 12px 20px;
+    background: var(--vieux-rose);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.add-button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* Barre de recherche */
+
+.dressing-search {
+    display: block;
+    width: 100%;
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    border: 1px solid var(--beige);
+    border-radius: 12px;
+    background: var(--blanc);
+    color: var(--taupe);
+    font: inherit;
+    outline-color: var(--vieux-rose);
+}
+
+/* Organisation du dressing */
+
+.dressing-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+.dressing-group {
+    padding: 18px;
+    border-radius: 20px;
+}
+
+.dressing-group.hauts {
+    background: var(--rose-poudre);
+}
+
+.dressing-group.bas {
+    background: var(--beige);
+}
+
+.dressing-group.integrales {
+    background: var(--vieux-rose);
+    grid-column: 1 / -1;
+}
+
+.dressing-group h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 16px;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.dressing-group h3 .menu-icon {
+    color: inherit;
+}
+
+.dressing-group.integrales h3 {
+    color: #38252E;
+}
+
+/* Catégories de vêtements */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.category-button {
+    min-height: 60px;
+    padding: 12px 10px;
+    border: none;
+    border-radius: 12px;
+    background: var(--blanc);
+    color: var(--taupe);
+    font-size: 14px;
+    text-align: center;
+    transition: background 0.2s;
+}
+
+/* Catégorie vide */
+
+.dressing-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    padding: 30px;
+    background: var(--blanc);
+    border: 1px dashed var(--beige);
+    border-radius: 18px;
+}
+
+.dressing-empty .menu-icon {
+    width: 45px;
+    height: 45px;
+    color: var(--vieux-rose);
+}
+
+.dressing-empty p {
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Survol Mac */
+
+@media (hover: hover) {
+
+    .category-button:hover {
+        background: #FCF0F4;
+    }
+
+}
+
+/* Adaptation iPhone */
+
+@media (max-width: 700px) {
+
+    .dressing-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .dressing-group {
+        padding: 14px;
+        border-radius: 16px;
+    }
+
+    .dressing-header h2 {
+        font-size: 23px;
+    }
+
+    .add-button {
+        padding: 10px 14px;
+        font-size: 14px;
+    }
+
+    .category-button {
+        min-height: 52px;
+    }
+
+    .dressing-search {
+        font-size: 16px;
+    }
+
+}
