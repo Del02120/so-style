@@ -1,17 +1,17 @@
 
-import { activerRecherche } from "./recherche-vetements.js";
-import { renderFicheVetement } from "./fiche-vetement.js";
+import { activerRecherche } from "./recherche-vetements.js?v=2";
+import { renderFicheVetement } from "./fiche-vetement.js?v=2";
 
 import {
     enregistrerVetement,
     chargerVetements,
     modifierVetement,
     supprimerVetement
-} from "./gestion-vetements.js";
+} from "./gestion-vetements.js?v=2";
 
 import {
     afficherCartesVetements
-} from "./cartes-vetements.js";
+} from "./cartes-vetements.js?v=2";
 const groupes = [
 
     {
