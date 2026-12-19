@@ -1,4 +1,10 @@
 
+import {
+    initialiserConnexion,
+    afficherConnexion,
+    deconnecter
+} from "./connexion.js";
+
 const app = document.getElementById("app");
 
 const homeContent = app.innerHTML;
@@ -121,6 +127,18 @@ function showHome() {
 
     renderMenus();
 
+    const bouton = document.createElement("button");
+
+    bouton.type = "button";
+
+    bouton.className = "back-button";
+
+    bouton.dataset.action = "logout";
+
+    bouton.textContent = "Se déconnecter";
+
+    app.appendChild(bouton);
+
 }
 
 // Afficher une rubrique
@@ -189,7 +207,7 @@ async function showRubrique(universId, rubriqueId) {
 
 // Gestion des clics
 
-app.addEventListener("click", event => {
+app.addEventListener("click", async event => {
 
     const button = event.target.closest("button");
 
@@ -206,9 +224,27 @@ app.addEventListener("click", event => {
             button.dataset.rubrique
         );
 
-    } else if (button.dataset.action === "home") {
+        } else if (button.dataset.action === "home") {
 
         showHome();
+
+    } else if (button.dataset.action === "logout") {
+
+        button.disabled = true;
+
+        try {
+
+            await deconnecter();
+
+            afficherConnexion(app, showHome);
+
+        } catch (error) {
+
+            alert("Impossible de se déconnecter.");
+
+            button.disabled = false;
+
+        }
 
     }
 
@@ -220,4 +256,4 @@ mobile.addEventListener("change", syncAccordions);
 
 // Initialisation
 
-renderMenus();
+initialiserConnexion(app, showHome);
