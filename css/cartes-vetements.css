@@ -104,3 +104,34 @@
     }
 
 }
+.vetement-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0 10px 12px;
+}
+
+.vetement-actions button {
+    flex: 1 1 70px;
+    padding: 9px 5px;
+    border: none;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.modifier-vetement {
+    background: #e9eff3;
+    color: #526b80;
+}
+
+.supprimer-vetement {
+    background: #f7e9e9;
+    color: #a45e5e;
+}
+
+.vetement-actions button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
