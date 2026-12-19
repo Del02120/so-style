@@ -5,21 +5,35 @@ export function renderFicheVetement(
     categories,
     categorieId,
     onCancel,
-    onSave
+    onSave,
+    vetementExistant = null
 ) {
+
+    const modification = Boolean(vetementExistant);
+
+    const categorieSelectionnee =
+        vetementExistant?.categorie || categorieId;
 
     container.innerHTML = `
 
-        <button class="back-button" 
+        <button class="back-button"
                 id="annuler-fiche">
+
             ← Retour
+
         </button>
 
         <div class="dressing-header">
-            <h2>Ajouter un vêtement</h2>
+
+            <h2>
+                ${modification
+                    ? "Modifier un vêtement"
+                    : "Ajouter un vêtement"}
+            </h2>
+
         </div>
 
-        <form id="fiche-vetement" 
+        <form id="fiche-vetement"
               class="fiche-vetement">
 
             <label for="vetement-categorie">
@@ -35,7 +49,7 @@ export function renderFicheVetement(
                 ${categories.map(categorie => `
 
                     <option value="${categorie.id}"
-                        ${categorie.id === categorieId
+                        ${categorie.id === categorieSelectionnee
                             ? "selected" : ""}>
 
                         ${categorie.nom}
@@ -104,12 +118,34 @@ export function renderFicheVetement(
                       placeholder="Ex. Taille haute, poches latérales"></textarea>
 
             <label for="vetement-photo">
-                Photo (facultatif)
+
+                ${vetementExistant?.photo_path
+                    ? "Remplacer la photo"
+                    : "Photo (facultatif)"}
+
             </label>
 
             <input id="vetement-photo"
                    type="file"
                    accept="image/*">
+
+            ${vetementExistant?.photo_path ? `
+
+                <p class="vetement-description">
+                    Sans nouvelle photo,
+                    la photo actuelle sera conservée.
+                </p>
+
+                <label class="photo-suppression">
+
+                    <input type="checkbox"
+                           id="supprimer-photo">
+
+                    Supprimer la photo actuelle
+
+                </label>
+
+            ` : ""}
 
             <button type="submit"
                     class="save-vetement">
@@ -122,8 +158,73 @@ export function renderFicheVetement(
 
     `;
 
+
+    // Préremplir les champs lors d'une modification
+
+    if (vetementExistant) {
+
+        container.querySelector("#vetement-type").value =
+            vetementExistant.type || "";
+
+        container.querySelector("#vetement-secondaire").value =
+            vetementExistant.couleur_secondaire || "";
+
+        container.querySelector("#vetement-description").value =
+            vetementExistant.description || "";
+
+        container.querySelectorAll('input[name="couleur"]')
+            .forEach(input => {
+
+                input.checked =
+                    input.value === vetementExistant.couleur;
+
+            });
+
+    }
+
+
+    // Gestion de la photo
+
+    const photoInput = container.querySelector(
+        "#vetement-photo"
+    );
+
+    const suppressionPhoto = container.querySelector(
+        "#supprimer-photo"
+    );
+
+    if (suppressionPhoto) {
+
+        photoInput.addEventListener("change", () => {
+
+            if (photoInput.files.length) {
+
+                suppressionPhoto.checked = false;
+
+            }
+
+        });
+
+        suppressionPhoto.addEventListener("change", () => {
+
+            if (suppressionPhoto.checked) {
+
+                photoInput.value = "";
+
+            }
+
+        });
+
+    }
+
+
+    // Annuler
+
     container.querySelector("#annuler-fiche")
         .addEventListener("click", onCancel);
+
+
+    // Enregistrer
 
     container.querySelector("#fiche-vetement")
         .addEventListener("submit", event => {
@@ -152,9 +253,10 @@ export function renderFicheVetement(
                     "#vetement-description"
                 ).value.trim(),
 
-                photo: container.querySelector(
-                    "#vetement-photo"
-                ).files[0] || null
+                photo: photoInput.files[0] || null,
+
+                supprimerPhoto:
+                    suppressionPhoto?.checked || false
 
             };
 
