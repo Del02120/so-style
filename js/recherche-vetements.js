@@ -143,7 +143,7 @@ export function activerRecherche(
                     {
 
                         onEdit: actions.onEdit,
-
+onDuplicate: actions.onDuplicate,
                         onDelete: async vetement => {
 
                             await actions.onDelete(vetement);
