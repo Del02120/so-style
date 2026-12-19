@@ -176,3 +176,154 @@ export async function chargerPhotos(vetements) {
     );
 
 }
+
+// Retirer une ancienne photo du stockage
+
+async function retirerPhoto(chemin) {
+
+    if (!chemin) return;
+
+    const { error } = await supabase.storage
+        .from(BUCKET)
+        .remove([chemin]);
+
+    if (error) console.warn(error);
+
+}
+
+
+// Modifier un vêtement
+
+export async function modifierVetement(id, vetement) {
+
+    if (!vetement.type.trim()) {
+
+        throw new Error("Indique la coupe du vêtement.");
+
+    }
+
+    const { data: ancien, error: lectureError } =
+        await supabase
+            .from(TABLE)
+            .select("*")
+            .eq("id", id)
+            .single();
+
+    if (lectureError) throw lectureError;
+
+    const changements = {
+
+        categorie: vetement.categorie,
+
+        type: vetement.type,
+
+        couleur: vetement.couleur,
+
+        couleur_secondaire: vetement.couleurSecondaire,
+
+        description: vetement.description
+
+    };
+
+    let nouvellePhoto = null;
+
+
+    // Remplacer la photo si nécessaire
+
+    if (vetement.photo) {
+
+        const photo = await compresserPhoto(
+            vetement.photo
+        );
+
+        nouvellePhoto =
+            `${ancien.user_id}/${id}-${crypto.randomUUID()}.jpg`;
+
+        const { error } = await supabase.storage
+            .from(BUCKET)
+            .upload(nouvellePhoto, photo, {
+                contentType: "image/jpeg",
+                upsert: false
+            });
+
+        if (error) throw error;
+
+        changements.photo_path = nouvellePhoto;
+
+    } else if (vetement.supprimerPhoto) {
+
+        changements.photo_path = null;
+
+    }
+
+
+    // Enregistrer les modifications
+
+    const { data, error } = await supabase
+        .from(TABLE)
+        .update(changements)
+        .eq("id", id)
+        .select()
+        .single();
+
+    if (error) {
+
+        if (nouvellePhoto) {
+
+            const verification = await supabase
+                .from(TABLE)
+                .select("*")
+                .eq("id", id)
+                .maybeSingle();
+
+            if (verification.data?.photo_path === nouvellePhoto) {
+
+                await retirerPhoto(ancien.photo_path);
+
+                return verification.data;
+
+            }
+
+            if (!verification.error) {
+
+                await retirerPhoto(nouvellePhoto);
+
+            }
+
+        }
+
+        throw error;
+
+    }
+
+
+    // Retirer l'ancienne photo après validation
+
+    if (ancien.photo_path &&
+        ancien.photo_path !== data.photo_path) {
+
+        await retirerPhoto(ancien.photo_path);
+
+    }
+
+    return data;
+
+}
+
+
+// Supprimer un vêtement
+
+export async function supprimerVetement(id) {
+
+    const { data, error } = await supabase
+        .from(TABLE)
+        .delete()
+        .eq("id", id)
+        .select("id, photo_path")
+        .single();
+
+    if (error) throw error;
+
+    await retirerPhoto(data.photo_path);
+
+}
