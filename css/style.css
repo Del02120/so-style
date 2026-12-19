@@ -1,12 +1,11 @@
 
 :root {
-    --rose-clair: #F7E5ED;
-    --rose-poudre: #E8B8CB;
-    --rose: #D99AB5;
-    --rose-fonce: #AD6485;
-    --fond: #FFF9FB;
-    --texte: #583E4C;
-    --blanc: #FFFFFF;
+    --ivoire: #FAF6F0;
+    --beige: #E8DACE;
+    --rose-poudre: #E7C3CE;
+    --vieux-rose: #B98094;
+    --taupe: #594A46;
+    --blanc: #FFFDFB;
 }
 
 * {
@@ -17,35 +16,53 @@
 body {
     margin: 0;
     min-height: 100vh;
-    background: var(--fond);
-    color: var(--texte);
+    background: var(--ivoire);
+    color: var(--taupe);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 button {
     font: inherit;
+    color: inherit;
     cursor: pointer;
+}
+
+button:focus-visible {
+    outline: 2px solid #92596E;
+    outline-offset: 3px;
+}
+
+/* Icônes */
+
+svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 /* En-tête */
 
 .app-header {
-    background: linear-gradient(135deg, #F2CFDF, #D99AB5);
-    padding: calc(32px + env(safe-area-inset-top)) 20px 32px;
+    padding: calc(36px + env(safe-area-inset-top)) 20px 26px;
     text-align: center;
-    border-radius: 0 0 32px 32px;
+    background: var(--ivoire);
 }
 
 .app-header h1 {
     margin: 0;
-    font-size: 38px;
-    font-weight: 600;
+    color: var(--vieux-rose);
+    font-family: Georgia, serif;
+    font-size: 46px;
+    font-weight: 400;
     letter-spacing: 1px;
 }
 
 .app-header p {
-    margin: 8px 0 0;
+    margin: 10px 0 0;
     font-size: 15px;
+    letter-spacing: 0.5px;
 }
 
 /* Contenu principal */
@@ -53,102 +70,206 @@ button {
 #app {
     max-width: 1100px;
     margin: auto;
-    padding: 32px 24px;
+    padding: 20px 24px 40px;
 }
 
-/* Univers du dressing */
+/* Univers */
 
 .univers-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
+    align-items: start;
 }
 
 .univers-card {
+    padding: 18px;
+    border-radius: 20px;
+    box-shadow: 0 4px 16px rgba(89, 74, 70, 0.06);
+}
+
+.univers-card.sport {
+    background: var(--rose-poudre);
+}
+
+.univers-card.hiver {
+    background: var(--vieux-rose);
+    color: #38252E;
+}
+
+.univers-card.ete {
+    background: var(--beige);
+}
+
+/* En-tête de chaque univers */
+
+.univers-header {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 16px;
-    min-height: 220px;
-    padding: 24px;
-    border: 1px solid #EAC9D8;
-    border-radius: 24px;
-    color: var(--texte);
-    box-shadow: 0 6px 20px rgba(173, 100, 133, 0.08);
-    transition: transform 0.2s, box-shadow 0.2s;
+    gap: 12px;
+    width: 100%;
+    padding: 18px 10px 24px;
+    border: none;
+    background: transparent;
+    font-size: 22px;
+    font-weight: 500;
 }
 
-.univers-card.sport {
-    background: linear-gradient(145deg, #F8E2ED, #E8B8CB);
-}
-
-.univers-card.hiver {
-    background: linear-gradient(145deg, #FFF4F7, #EED1DE);
-}
-
-.univers-card.ete {
-    background: linear-gradient(145deg, #FFF0EE, #F1C4CC);
+.univers-header:disabled {
+    opacity: 1;
+    cursor: default;
 }
 
 .univers-icon {
-    font-size: 52px;
+    width: 42px;
+    height: 42px;
 }
 
-.univers-card h2 {
-    margin: 0;
-    font-size: 22px;
-    font-weight: 600;
+.chevron {
+    display: none;
+    width: 20px;
+    height: 20px;
 }
 
-.univers-card:active {
-    transform: scale(0.98);
+/* Rubriques */
+
+.univers-menu {
+    display: grid;
+    gap: 10px;
 }
 
-button:focus-visible {
-    outline: 3px solid var(--rose-fonce);
-    outline-offset: 4px;
+.menu-button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 14px;
+    border: none;
+    border-radius: 12px;
+    background: var(--blanc);
+    color: var(--taupe);
+    text-align: left;
+    font-size: 14px;
+    transition: background 0.2s;
 }
+
+.menu-icon {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    color: #A16F80;
+}
+
+.menu-arrow {
+    width: 16px;
+    height: 16px;
+    margin-left: auto;
+    flex-shrink: 0;
+    transform: rotate(-90deg);
+    color: #A16F80;
+}
+
+.menu-button:disabled {
+    background: rgba(255, 253, 251, 0.72);
+    cursor: default;
+}
+
+/* Boutons de retour */
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid var(--beige);
+    border-radius: 12px;
+    background: var(--blanc);
+    color: var(--taupe);
+}
+
+/* Survol sur Mac */
 
 @media (hover: hover) {
-    .univers-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 10px 24px rgba(173, 100, 133, 0.15);
+    .menu-button:not(:disabled):hover {
+        background: #FCF0F4;
+    }
+
+    .back-button:hover {
+        background: #FCF0F4;
     }
 }
 
 /* Adaptation iPhone */
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
 
-    #app {
-        padding: 24px 18px;
+    .app-header {
+        padding-top: calc(24px + env(safe-area-inset-top));
+        padding-bottom: 20px;
     }
 
     .app-header h1 {
-        font-size: 32px;
+        font-size: 38px;
+    }
+
+    #app {
+        padding: 12px 18px 30px;
     }
 
     .univers-grid {
         grid-template-columns: 1fr;
-        gap: 16px;
+        gap: 14px;
     }
 
     .univers-card {
-        min-height: 140px;
+        padding: 12px;
+        border-radius: 16px;
+    }
+
+    .univers-header {
         flex-direction: row;
         justify-content: flex-start;
-        gap: 24px;
-        padding: 24px 30px;
+        padding: 12px;
+        gap: 16px;
+        font-size: 20px;
     }
 
     .univers-icon {
-        font-size: 42px;
+        width: 30px;
+        height: 30px;
+    }
+
+    .chevron {
+        display: block;
+        margin-left: auto;
+        transition: transform 0.2s;
+    }
+
+    .univers-card.is-open .chevron {
+        transform: rotate(180deg);
+    }
+
+    .univers-card:not(.is-open) .univers-menu {
+        display: none;
+    }
+
+    .univers-menu {
+        padding-top: 8px;
+        padding-bottom: 4px;
+    }
+
+    .menu-button {
+        font-size: 15px;
     }
 }
 
+/* Accessibilité */
+
 @media (prefers-reduced-motion: reduce) {
-    .univers-card {
-        transition: none;
+    * {
+        transition: none !important;
     }
 }
