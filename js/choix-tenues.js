@@ -48,7 +48,7 @@ const famillesCouleurs = {
 
 // Vérifier la couleur principale
 
-function couleurCompatible(vetement, couleur) {
+export function couleurCompatible(vetement, couleur) {
 
     if (!couleur) return true;
 
