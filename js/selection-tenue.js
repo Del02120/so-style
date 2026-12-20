@@ -2,7 +2,7 @@ import {
     categoriesHauts,
     categoriesBas,
     couleurCompatible
-} from "./choix-tenues.js?v=2";
+} from "./choix-tenues.js?v=3";
 
 import {
     nomsCategories,
