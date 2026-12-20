@@ -85,11 +85,21 @@ export function renderPlanning(app) {
 
             },
 
-            tenue,
+                        tenue,
 
             mois
 
         );
+
+        const retour = container.querySelector(
+            "#annuler-tenue"
+        );
+
+        if (retour) {
+
+            retour.textContent = "← Mon planning";
+
+        }
 
     }
 
