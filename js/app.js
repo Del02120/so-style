@@ -163,7 +163,7 @@ async function showRubrique(universId, rubriqueId, moisInitial = null) {
 
         try {
 
-            const module = await import("./dressing.js?v=3");
+            const module = await import("./dressing.js?v=4");
 
             if (!app.contains(loading)) return;
 
