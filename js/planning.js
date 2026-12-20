@@ -6,7 +6,7 @@ import {
 
     validerTenuePortee
 
-} from "./gestion-tenues.js?v=2";
+} from "./gestion-tenues.js?v=3";
 
 import {
     afficherCartesPlanning
