@@ -191,3 +191,52 @@ export async function validerTenuePortee(id, date) {
     return data;
 
 }
+// Charger uniquement les vêtements associés aux tenues
+
+export async function chargerVetementsAssocies(tenues) {
+
+    const ids = [...new Set(
+
+        tenues.flatMap(tenue => [
+
+            tenue.haut_id,
+
+            tenue.bas_id
+
+        ]).filter(Boolean)
+
+    )];
+
+    const vetements = [];
+
+    for (let i = 0; i < ids.length; i += 100) {
+
+        const lot = ids.slice(i, i + 100);
+
+        const { data, error } = await supabase
+            .from("sostyle_vetements")
+            .select(
+                "id, categorie, type, couleur, couleur_secondaire, photo_path"
+            )
+            .eq("univers", "sport")
+            .in("id", lot);
+
+        if (error) throw error;
+
+        vetements.push(...(data || []));
+
+    }
+
+    return new Map(
+
+        vetements.map(vetement => [
+
+            vetement.id,
+
+            vetement
+
+        ])
+
+    );
+
+}
