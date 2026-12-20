@@ -3,25 +3,19 @@ import { supabase } from "./supabase.js";
 const TABLE = "sostyle_tenues";
 
 
-// Identifier une association de vêtements
+// Identifier une association
 
 export function cleAssociation(hautId, basId) {
-
     return `${hautId || "sans-haut"}:${basId}`;
-
 }
 
 
 // Calculer le mois précédent
 
 function moisPrecedent(mois) {
-
     const date = new Date(`${mois}T00:00:00Z`);
-
     date.setUTCMonth(date.getUTCMonth() - 1);
-
     return date.toISOString().slice(0, 10);
-
 }
 
 
@@ -34,9 +28,7 @@ export async function chargerTenues(mois) {
         .select("*")
         .eq("univers", "sport")
         .eq("mois_reference", mois)
-        .order("created_at", {
-            ascending: false
-        });
+        .order("created_at", { ascending: false });
 
     if (error) throw error;
 
@@ -45,7 +37,7 @@ export async function chargerTenues(mois) {
 }
 
 
-// Retrouver les associations déjà portées ou programmées
+// Associations déjà portées ou programmées
 
 export async function chargerAssociationsReservees(
     mois,
@@ -54,9 +46,7 @@ export async function chargerAssociationsReservees(
 ) {
 
     if (utilisation === "reseaux") {
-
         return new Set();
-
     }
 
     let requete = supabase
@@ -70,9 +60,7 @@ export async function chargerAssociationsReservees(
         ]);
 
     if (idExclu) {
-
         requete = requete.neq("id", idExclu);
-
     }
 
     const { data, error } = await requete;
@@ -80,45 +68,30 @@ export async function chargerAssociationsReservees(
     if (error) throw error;
 
     return new Set(
-
         (data || []).map(tenue =>
-
             cleAssociation(
                 tenue.haut_id,
                 tenue.bas_id
             )
-
         )
-
     );
 
 }
 
 
-// Préparer les données d'une tenue
+// Préparer les données
 
 function preparerTenue(tenue) {
 
     return {
-
         univers: "sport",
-
         utilisation: tenue.utilisation,
-
         activite: tenue.activite.trim(),
-
         mois_reference: tenue.mois_reference,
-
-        date_publication:
-            tenue.date_publication || null,
-
-        date_port_prevue:
-            tenue.date_port_prevue || null,
-
+        date_publication: tenue.date_publication || null,
+        date_port_prevue: tenue.date_port_prevue || null,
         haut_id: tenue.haut_id || null,
-
         bas_id: tenue.bas_id
-
     };
 
 }
@@ -173,15 +146,13 @@ export async function supprimerTenue(id) {
 }
 
 
-// Confirmer qu'une tenue a été portée
+// Confirmer une tenue portée
 
 export async function validerTenuePortee(id, date) {
 
     const { data, error } = await supabase
         .from(TABLE)
-        .update({
-            date_portee: date
-        })
+        .update({ date_portee: date })
         .eq("id", id)
         .select()
         .single();
@@ -191,20 +162,17 @@ export async function validerTenuePortee(id, date) {
     return data;
 
 }
-// Charger uniquement les vêtements associés aux tenues
+
+
+// Charger les vêtements associés
 
 export async function chargerVetementsAssocies(tenues) {
 
     const ids = [...new Set(
-
         tenues.flatMap(tenue => [
-
             tenue.haut_id,
-
             tenue.bas_id
-
         ]).filter(Boolean)
-
     )];
 
     const vetements = [];
@@ -228,19 +196,16 @@ export async function chargerVetementsAssocies(tenues) {
     }
 
     return new Map(
-
         vetements.map(vetement => [
-
             vetement.id,
-
             vetement
-
         ])
-
     );
 
 }
-// Déterminer la date d'affichage dans le planning
+
+
+// Date d'affichage dans le planning
 
 export function datePlanning(tenue) {
 
@@ -264,11 +229,8 @@ export async function chargerPlanning(mois) {
     const fin = dateFin.toISOString().slice(0, 10);
 
     const conditions = [
-
         `and(date_port_prevue.gte.${mois},date_port_prevue.lt.${fin})`,
-
         `and(mois_reference.eq.${mois},date_port_prevue.is.null)`
-
     ].join(",");
 
     const { data, error } = await supabase
@@ -286,55 +248,7 @@ export async function chargerPlanning(mois) {
         const dateB = datePlanning(b) || "9999-12-31";
 
         return dateA.localeCompare(dateB)
-
-            || a.activite.localeCompare(
-                b.activite,
-                "fr"
-            )
-
-            || a.id.localeCompare(b.id);
-
-    });
-
-}
-
-
-
-
-    // Récupérer uniquement les tenues concernées
-
-    const conditions = [
-
-    `and(date_port_prevue.gte.${mois},date_port_prevue.lt.${fin})`,
-
-    `and(mois_reference.eq.${mois},date_port_prevue.is.null)`
-
-].join(",");
-
-    const { data, error } = await supabase
-        .from(TABLE)
-        .select("*")
-        .eq("univers", "sport")
-        .or(conditions);
-
-    if (error) throw error;
-
-
-    // Classer automatiquement les tenues
-
-    return (data || []).sort((a, b) => {
-
-        const dateA = datePlanning(a) || "9999-12-31";
-
-        const dateB = datePlanning(b) || "9999-12-31";
-
-        return dateA.localeCompare(dateB)
-
-            || a.activite.localeCompare(
-                b.activite,
-                "fr"
-            )
-
+            || a.activite.localeCompare(b.activite, "fr")
             || a.id.localeCompare(b.id);
 
     });
