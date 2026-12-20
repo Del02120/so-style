@@ -49,7 +49,7 @@ function decalerMois(mois, decalage) {
 
 // Page principale
 
-export function renderPlanning(app) {
+export function renderPlanning(app, moisInitial = null) {
 
     app.innerHTML = "";
 
@@ -59,7 +59,7 @@ export function renderPlanning(app) {
 
     app.appendChild(container);
 
-    let mois = moisActuel();
+    let mois = moisInitial || moisActuel();
 
 
     // Modifier ou planifier une tenue
