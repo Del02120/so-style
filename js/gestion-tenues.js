@@ -244,11 +244,9 @@ export async function chargerVetementsAssocies(tenues) {
 
 export function datePlanning(tenue) {
 
-    if (tenue.utilisation === "reseaux") {
+    return tenue.date_port_prevue;
 
-        return tenue.date_publication;
-
-    }
+}
 
     return tenue.date_port_prevue;
 
@@ -274,13 +272,11 @@ export async function chargerPlanning(mois) {
 
     const conditions = [
 
-        `and(utilisation.in.(youtube,coaching),date_port_prevue.gte.${mois},date_port_prevue.lt.${fin})`,
+    `and(date_port_prevue.gte.${mois},date_port_prevue.lt.${fin})`,
 
-        `and(utilisation.eq.reseaux,date_publication.gte.${mois},date_publication.lt.${fin})`,
+    `and(mois_reference.eq.${mois},date_port_prevue.is.null)`
 
-        `and(utilisation.eq.youtube,mois_reference.eq.${mois},date_port_prevue.is.null)`
-
-    ].join(",");
+].join(",");
 
     const { data, error } = await supabase
         .from(TABLE)
