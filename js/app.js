@@ -212,7 +212,7 @@ async function showRubrique(universId, rubriqueId, moisInitial = null) {
         try {
 
             const module = await import(
-                "./tenues.js?v=4"
+                "./tenues.js?v=5"
             );
 
             if (!app.contains(loading)) return;
