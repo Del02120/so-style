@@ -1,6 +1,6 @@
 import { creerFicheTenue } from "./fiche-tenue.js";
 
-import { creerSelectionTenue } from "./selection-tenue.js?v=2";
+import { creerSelectionTenue } from "./selection-tenue.js?v=3";
 
 import { creerInspiration } from "./inspiration-tenue.js?v=2";
 
