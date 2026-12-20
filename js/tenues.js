@@ -166,6 +166,13 @@ export function renderTenues(app) {
     Mon planning →
 
 </button>
+<button type="button"
+        class="bouton-cloture-tenues"
+        id="ouvrir-cloture">
+
+    Sauvegarde et clôture
+
+</button>
 
         `;
 
@@ -206,7 +213,50 @@ export function renderTenues(app) {
 
             });
 
+        // Ouvrir la fenêtre de clôture
 
+        const boutonCloture = container.querySelector(
+            "#ouvrir-cloture"
+        );
+
+        boutonCloture.addEventListener("click", async () => {
+
+            boutonCloture.disabled = true;
+
+            try {
+
+                const module = await import(
+                    "./cloture-tenues.js?v=1"
+                );
+
+                if (!boutonCloture.isConnected) return;
+
+                module.ouvrirClotureTenues(async () => {
+
+                    if (container.isConnected) {
+
+                        await afficherMois();
+
+                    }
+
+                });
+
+            } catch (error) {
+
+                console.error(error);
+
+                alert(
+                    "Impossible d'ouvrir la fenêtre de clôture."
+                );
+
+            } finally {
+
+                boutonCloture.disabled = false;
+
+            }
+
+        });
+        
         // Charger uniquement les tenues du mois
 
         const contenu = container.querySelector(
