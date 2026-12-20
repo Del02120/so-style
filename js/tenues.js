@@ -10,7 +10,7 @@ import {
 
 import {
     afficherFormulaireTenue
-} from "./formulaire-tenue.js";
+} from "./formulaire-tenue.js?v=2";
 
 
 // Obtenir le mois actuel
