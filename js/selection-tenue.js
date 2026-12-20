@@ -27,7 +27,7 @@ export function creerSelectionTenue(
         v => v.id === tenueExistante?.bas_id
     ) || null;
 
-    const TAILLE_LOT = 18;
+    const TAILLE_LOT = 10;
 
     zone.innerHTML = `
 
