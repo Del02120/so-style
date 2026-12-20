@@ -1,0 +1,223 @@
+#planning {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+#planning [hidden] {
+    display: none !important;
+}
+
+
+/* Deux colonnes sur Mac */
+
+.planning-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 16px;
+}
+
+.planning-jour {
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #E8DACE;
+    background: white;
+    border-radius: 18px;
+    color: #594A46;
+}
+
+.planning-jour h3 {
+    margin: 0 0 12px;
+    font-size: 15px;
+    text-transform: capitalize;
+}
+
+.planning-sans-date {
+    grid-column: 1 / -1;
+    background: #FAF0F4;
+}
+
+
+/* Lignes de tenues */
+
+.planning-ligne {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-top: 1px solid #EEE9E4;
+}
+
+.planning-miniatures {
+    display: flex;
+    gap: 5px;
+    min-width: 117px;
+}
+
+.tenue-miniature {
+    position: relative;
+    display: block;
+    flex-shrink: 0;
+    width: 56px;
+    aspect-ratio: 4 / 5;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #E8DACE;
+    border-radius: 9px;
+    box-sizing: border-box;
+    cursor: zoom-in;
+}
+
+.tenue-miniature img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #F5F3F0;
+}
+
+.tenue-miniature:disabled {
+    cursor: default;
+}
+
+.planning-infos {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.planning-infos strong {
+    font-size: 14px;
+}
+
+.planning-infos small {
+    color: #85756F;
+    font-size: 11px;
+}
+
+.planning-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.planning-actions button {
+    border: none;
+    border-radius: 8px;
+    padding: 8px;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.planning-valider {
+    background: #F0EBE5;
+    color: #594A46;
+}
+
+.planning-valider.est-portee {
+    background: #DFEAE2;
+    color: #50745D;
+}
+
+
+/* Zoom sur une photo */
+
+.tenue-zoom {
+    position: fixed;
+    width: min(90vw, 520px);
+    max-height: 90vh;
+    padding: 20px;
+    border: none;
+    border-radius: 20px;
+    background: white;
+    text-align: center;
+    color: #594A46;
+    box-sizing: border-box;
+    overflow: auto;
+}
+
+.tenue-zoom::backdrop,
+.planning-validation-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.tenue-zoom img {
+    display: block;
+    max-width: 100%;
+    max-height: 72vh;
+    margin: 0 auto;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.tenue-zoom-fermer {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1;
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    color: #594A46;
+    cursor: pointer;
+}
+
+
+/* Validation de la date */
+
+.planning-validation-dialog {
+    width: min(90vw, 420px);
+    padding: 0;
+    border: none;
+    border-radius: 20px;
+    box-sizing: border-box;
+}
+
+.planning-validation-dialog .fiche-vetement {
+    margin: 0;
+}
+
+
+/* Version iPhone */
+
+@media (max-width: 800px) {
+
+    #planning {
+        padding: 8px;
+    }
+
+    .planning-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .planning-jour {
+        padding: 12px;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .planning-ligne {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .planning-actions {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+    }
+
+}
