@@ -1,7 +1,8 @@
 import {
     categoriesHauts,
-    categoriesBas
-} from "./choix-tenues.js";
+    categoriesBas,
+    couleurCompatible
+} from "./choix-tenues.js?v=2";
 
 import {
     nomsCategories,
@@ -324,10 +325,10 @@ export function creerSelectionTenue(
 
                 && (
 
-                    !filtreCouleur.value ||
-
-                    vetement.couleur ===
-                        filtreCouleur.value
+                    couleurCompatible(
+    vetement,
+    filtreCouleur.value
+)
 
                 )
 
