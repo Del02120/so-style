@@ -1,4 +1,4 @@
-import { cleAssociation } from "./gestion-tenues.js";
+import { cleAssociation } from "./gestion-tenues.js?v=3";
 
 
 // Les catégories de hauts
