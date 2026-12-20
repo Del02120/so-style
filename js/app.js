@@ -188,6 +188,56 @@ async function showRubrique(universId, rubriqueId) {
 
     }
 
+        // Chargement de Mes tenues à la demande
+
+    if (rubriqueId === "tenues") {
+
+        app.innerHTML = `
+
+            <button class="back-button"
+                    data-action="home">
+
+                ← Accueil
+
+            </button>
+
+            <p id="tenues-loading">
+
+                Chargement des tenues...
+
+            </p>
+
+        `;
+
+        const loading = document.getElementById(
+            "tenues-loading"
+        );
+
+        try {
+
+            const module = await import(
+                "./tenues.js?v=1"
+            );
+
+            if (!app.contains(loading)) return;
+
+            module.renderTenues(app);
+
+        } catch (error) {
+
+            console.error(error);
+
+            if (!app.contains(loading)) return;
+
+            loading.textContent =
+                "Impossible de charger les tenues. Réessaie depuis l'accueil.";
+
+        }
+
+        return;
+
+    }
+    
     // Autres rubriques
 
     app.innerHTML = `
