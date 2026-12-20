@@ -144,7 +144,7 @@ function showHome() {
 // Afficher une rubrique
 
 
-async function showRubrique(universId, rubriqueId) {
+async function showRubrique(universId, rubriqueId, moisInitial = null) {
 
     if (universId !== "sport") return;
 
@@ -271,7 +271,7 @@ async function showRubrique(universId, rubriqueId) {
 
             if (!app.contains(loading)) return;
 
-            module.renderPlanning(app);
+            module.renderPlanning(app, moisInitial);
 
         } catch (error) {
 
@@ -320,9 +320,10 @@ app.addEventListener("click", async event => {
     } else if (button.dataset.rubrique) {
 
         showRubrique(
-            button.dataset.univers,
-            button.dataset.rubrique
-        );
+    button.dataset.univers,
+    button.dataset.rubrique,
+    button.dataset.mois || null
+);
 
         } else if (button.dataset.action === "home") {
 
