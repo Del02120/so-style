@@ -157,6 +157,15 @@ export function renderTenues(app) {
                 Chargement des tenues...
 
             </div>
+            <button type="button"
+        class="back-button tenues-lien-planning"
+        data-rubrique="planning"
+        data-univers="sport"
+        data-mois="${mois}">
+
+    Mon planning →
+
+</button>
 
         `;
 
