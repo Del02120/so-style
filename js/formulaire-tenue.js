@@ -20,9 +20,11 @@ export async function afficherFormulaireTenue(
 
     onCancel,
 
-    onSave,
+        onSave,
 
-    tenueExistante = null
+    tenueExistante = null,
+
+    moisInitial = null
 
 ) {
 
@@ -35,7 +37,12 @@ export async function afficherFormulaireTenue(
     const bouton = fiche.form.querySelector(
         'button[type="submit"]'
     );
+    if (!tenueExistante && moisInitial) {
 
+        fiche.form.querySelector("#tenue-mois")
+            .value = moisInitial.slice(0, 7);
+
+    }
     const retour = container.querySelector(
         "#annuler-tenue"
     );
