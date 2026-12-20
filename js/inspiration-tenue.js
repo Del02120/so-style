@@ -7,7 +7,7 @@ import {
 
 import {
     chargerAssociationsReservees
-} from "./gestion-tenues.js";
+} from "./gestion-tenues.js?v=3";
 
 import {
     nomsCategories
