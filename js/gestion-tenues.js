@@ -248,7 +248,53 @@ export function datePlanning(tenue) {
 
 }
 
-    return tenue.date_port_prevue;
+
+// Charger le planning d'un mois
+
+export async function chargerPlanning(mois) {
+
+    const dateFin = new Date(
+        `${mois}T00:00:00Z`
+    );
+
+    dateFin.setUTCMonth(
+        dateFin.getUTCMonth() + 1
+    );
+
+    const fin = dateFin.toISOString().slice(0, 10);
+
+    const conditions = [
+
+        `and(date_port_prevue.gte.${mois},date_port_prevue.lt.${fin})`,
+
+        `and(mois_reference.eq.${mois},date_port_prevue.is.null)`
+
+    ].join(",");
+
+    const { data, error } = await supabase
+        .from(TABLE)
+        .select("*")
+        .eq("univers", "sport")
+        .or(conditions);
+
+    if (error) throw error;
+
+    return (data || []).sort((a, b) => {
+
+        const dateA = datePlanning(a) || "9999-12-31";
+
+        const dateB = datePlanning(b) || "9999-12-31";
+
+        return dateA.localeCompare(dateB)
+
+            || a.activite.localeCompare(
+                b.activite,
+                "fr"
+            )
+
+            || a.id.localeCompare(b.id);
+
+    });
 
 }
 
