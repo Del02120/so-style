@@ -1,8 +1,73 @@
 import { couleurs } from "./couleurs.js";
 
 import { chargerPhotos } from "./gestion-vetements.js?v=2";
+import { supabase } from "./supabase.js";
 
+// Récupérer les dernières utilisations
 
+async function afficherDernieresUtilisations(grille, vetements) {
+
+    try {
+
+        const ids = [...new Set(
+            vetements.map(vetement => vetement.id)
+        )];
+
+        const { data, error } = await supabase.rpc(
+            "sostyle_derniere_utilisation",
+            { ids }
+        );
+
+        if (error) throw error;
+
+        if (!grille.isConnected) return;
+
+        const dates = new Map(
+            (data || []).map(ligne => [
+                ligne.vetement_id,
+                ligne.derniere
+            ])
+        );
+
+        grille.querySelectorAll(".vetement-card").forEach(carte => {
+
+            const ligne = carte.querySelector(
+                ".vetement-derniere-portee"
+            );
+
+            if (!ligne || !dates.has(carte.dataset.id)) return;
+
+            const date = dates.get(carte.dataset.id);
+
+            ligne.textContent = date
+
+                ? "Dernière fois portée : " +
+                    new Date(date + "T00:00:00Z").toLocaleDateString(
+                        "fr-FR",
+                        {
+                            day: "numeric",
+                            month: "long",
+                            year: "numeric",
+                            timeZone: "UTC"
+                        }
+                    )
+
+                : "Aucune utilisation enregistrée";
+
+            ligne.hidden = false;
+
+        });
+
+    } catch (error) {
+
+        console.warn(
+            "Dernières utilisations indisponibles.",
+            error
+        );
+
+    }
+
+}
 export async function afficherCartesVetements(
     contenu,
     vetements,
@@ -136,7 +201,15 @@ export async function afficherCartesVetements(
 
         }
 
+        // Dernière utilisation du vêtement
 
+        const dernierePortee = document.createElement("p");
+
+        dernierePortee.className = "vetement-derniere-portee";
+
+        dernierePortee.hidden = true;
+
+        details.appendChild(dernierePortee);
                 carte.appendChild(details);
 
         const boutons = document.createElement("div");
@@ -238,7 +311,10 @@ export async function afficherCartesVetements(
 
     });
 
+    // Charger les dernières utilisations
 
+    afficherDernieresUtilisations(grille, vetements);
+    
     // Charger les photos privées
 
     try {
