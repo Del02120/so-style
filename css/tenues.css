@@ -343,3 +343,133 @@
     display: block;
     margin: 24px auto 0;
 }
+/* Sauvegarde et clôture */
+
+.cloture-dialog {
+    width: calc(100% - 32px);
+    max-width: 460px;
+    max-height: 85vh;
+    box-sizing: border-box;
+    overflow-y: auto;
+    border: 1px solid #E8DACE;
+    border-radius: 20px;
+    padding: 24px;
+    background: #FAF6F0;
+    color: #594A46;
+}
+
+.cloture-dialog::backdrop {
+    background: rgba(45, 35, 30, 0.45);
+}
+
+.cloture-contenu {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.cloture-contenu h2 {
+    margin: 0 0 8px;
+    text-align: center;
+}
+
+.cloture-contenu label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.9rem;
+}
+
+.cloture-contenu input,
+.cloture-contenu select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px;
+    border: 1px solid #E8DACE;
+    border-radius: 10px;
+    background: white;
+    color: #594A46;
+    font-size: 16px;
+}
+
+.cloture-contenu button {
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #B98094;
+    color: white;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.cloture-contenu button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+#cloture-resume {
+    margin: 0;
+    padding: 12px;
+    background: #E8DACE;
+    border-radius: 12px;
+    line-height: 1.6;
+}
+
+#cloture-resume:empty,
+#cloture-message:empty,
+.cloture-dialog [hidden] {
+    display: none !important;
+}
+
+#cloture-liste {
+    max-height: 160px;
+    overflow-y: auto;
+    padding-left: 20px;
+    font-size: 0.8rem;
+}
+
+#cloture-message {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.cloture-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.cloture-actions button {
+    flex: 1;
+}
+
+#cloture-fermer {
+    background: #E8DACE;
+    color: #594A46;
+}
+
+#cloture-confirmer {
+    background: #F7E3E3;
+    color: #984E4E;
+}
+
+.bouton-cloture-tenues {
+    display: block;
+    margin: 20px auto;
+    padding: 12px 20px;
+    border: 1px solid #E8DACE;
+    border-radius: 12px;
+    background: #FAF6F0;
+    color: #594A46;
+    cursor: pointer;
+}
+
+@media (max-width: 700px) {
+
+    .cloture-dialog {
+        padding: 18px;
+    }
+
+}
