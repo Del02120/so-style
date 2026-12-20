@@ -29,10 +29,6 @@ const rubriques = {
     planning: {
         nom: "Mon planning",
         icone: "planning"
-    },
-    historique: {
-        nom: "Mon historique",
-        icone: "historique"
     }
 };
 
