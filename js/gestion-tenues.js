@@ -299,19 +299,6 @@ export async function chargerPlanning(mois) {
 }
 
 
-// Charger le planning d'un mois
-
-export async function chargerPlanning(mois) {
-
-    const dateFin = new Date(
-        `${mois}T00:00:00Z`
-    );
-
-    dateFin.setUTCMonth(
-        dateFin.getUTCMonth() + 1
-    );
-
-    const fin = dateFin.toISOString().slice(0, 10);
 
 
     // Récupérer uniquement les tenues concernées
