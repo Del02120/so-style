@@ -237,6 +237,56 @@ async function showRubrique(universId, rubriqueId) {
         return;
 
     }
+
+    // Chargement du planning à la demande
+
+    if (rubriqueId === "planning") {
+
+        app.innerHTML = `
+
+            <button class="back-button"
+                    data-action="home">
+
+                ← Accueil
+
+            </button>
+
+            <p id="planning-loading">
+
+                Chargement du planning...
+
+            </p>
+
+        `;
+
+        const loading = document.getElementById(
+            "planning-loading"
+        );
+
+        try {
+
+            const module = await import(
+                "./planning.js?v=1"
+            );
+
+            if (!app.contains(loading)) return;
+
+            module.renderPlanning(app);
+
+        } catch (error) {
+
+            console.error(error);
+
+            if (!app.contains(loading)) return;
+
+            loading.textContent =
+                "Impossible de charger le planning.";
+
+        }
+
+        return;
+
+    }
     
     // Autres rubriques
 
