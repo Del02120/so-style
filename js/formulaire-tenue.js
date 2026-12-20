@@ -1,8 +1,8 @@
 import { creerFicheTenue } from "./fiche-tenue.js";
 
-import { creerSelectionTenue } from "./selection-tenue.js";
+import { creerSelectionTenue } from "./selection-tenue.js?v=2";
 
-import { creerInspiration } from "./inspiration-tenue.js";
+import { creerInspiration } from "./inspiration-tenue.js?v=2";
 
 import { chargerVetements } from "./gestion-vetements.js?v=2";
 
