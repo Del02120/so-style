@@ -3,7 +3,7 @@ import { couleurs } from "./couleurs.js";
 import {
     proposerTenue,
     categoriesBas
-} from "./choix-tenues.js";
+} from "./choix-tenues.js?v=2";
 
 import {
     chargerAssociationsReservees
