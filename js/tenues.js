@@ -2,7 +2,7 @@ import {
     chargerTenues,
     chargerVetementsAssocies,
     supprimerTenue
-} from "./gestion-tenues.js";
+} from "./gestion-tenues.js?v=3";
 
 import {
     afficherCartesTenues
