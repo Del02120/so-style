@@ -11,7 +11,7 @@ import {
     modifierTenue,
     chargerAssociationsReservees,
     cleAssociation
-} from "./gestion-tenues.js";
+} from "./gestion-tenues.js?v=3";
 
 
 export async function afficherFormulaireTenue(
