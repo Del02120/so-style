@@ -216,7 +216,7 @@ async function showRubrique(universId, rubriqueId, moisInitial = null) {
         try {
 
             const module = await import(
-                "./tenues.js?v=3"
+                "./tenues.js?v=4"
             );
 
             if (!app.contains(loading)) return;
@@ -266,7 +266,7 @@ async function showRubrique(universId, rubriqueId, moisInitial = null) {
         try {
 
             const module = await import(
-                "./planning.js?v=2"
+                "./planning.js?v=3"
             );
 
             if (!app.contains(loading)) return;
