@@ -1,0 +1,341 @@
+#tenues {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+#tenues [hidden] {
+    display: none !important;
+}
+
+
+/* Navigation mensuelle */
+
+.tenues-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    margin: 20px 0 8px;
+}
+
+.tenues-navigation h3 {
+    min-width: 160px;
+    text-align: center;
+    text-transform: capitalize;
+    margin: 0;
+    font-size: 19px;
+}
+
+.tenues-navigation button,
+.tenues-aujourdhui,
+.tenue-sans-haut,
+.tenue-voir-plus {
+    border: 1px solid #E8DACE;
+    background: white;
+    color: #594A46;
+    border-radius: 12px;
+    padding: 10px 15px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.tenues-navigation button {
+    font-size: 24px;
+}
+
+.tenues-aujourdhui {
+    display: block;
+    margin: 0 auto 24px;
+    font-size: 13px;
+}
+
+
+/* Cartes des tenues */
+
+.tenues-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 20px;
+}
+
+.tenue-card {
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    background: white;
+    border: 1px solid #E8DACE;
+    border-radius: 20px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    color: #594A46;
+}
+
+.tenue-card h3 {
+    margin: 10px 0 5px;
+    font-size: 19px;
+}
+
+.tenue-etiquette {
+    align-self: flex-start;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.tenue-etiquette.youtube {
+    background: #F4DFE4;
+    color: #A85D75;
+}
+
+.tenue-etiquette.coaching {
+    background: #DFEAE2;
+    color: #50745D;
+}
+
+.tenue-etiquette.reseaux {
+    background: #E5E0F0;
+    color: #786794;
+}
+
+.tenue-dates {
+    font-size: 12px;
+    color: #85756F;
+    margin-bottom: 12px;
+}
+
+.tenue-dates p {
+    margin: 4px 0;
+}
+
+.tenue-association,
+.tenue-apercu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.tenue-association {
+    flex: 1;
+    align-content: start;
+    margin-bottom: 16px;
+}
+
+.tenue-association > :only-child {
+    grid-column: 1 / -1;
+    width: 50%;
+    justify-self: center;
+}
+
+
+/* Photos et vêtements */
+
+.tenue-vetement {
+    min-width: 0;
+    overflow: hidden;
+    background: #FAF6F0;
+    border: 1px solid #E8DACE;
+    border-radius: 14px;
+    text-align: left;
+}
+
+.tenue-photo {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    display: grid;
+    place-items: center;
+    background: #F5F3F0;
+    overflow: hidden;
+}
+
+.tenue-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #F5F3F0;
+}
+
+.tenue-photo .menu-icon {
+    width: 40px;
+    height: 40px;
+    opacity: 0.4;
+}
+
+.tenue-details {
+    padding: 10px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.tenue-categorie {
+    margin: 0 0 5px;
+    color: #85756F;
+    font-size: 11px;
+}
+
+.tenue-details .vetement-couleur {
+    margin-top: 6px;
+}
+
+
+/* Formulaire */
+
+.fiche-tenue {
+    max-width: 750px;
+}
+
+.tenue-champ {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tenue-champ label {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.tenue-champ input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #DEDEDE;
+    border-radius: 12px;
+    background: #FAFAFA;
+    color: #333;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.tenue-emplacement {
+    display: block;
+    width: 100%;
+    min-height: 120px;
+    padding: 0;
+    background: #FAF6F0;
+    border: 1px dashed #D1B8BB;
+    border-radius: 14px;
+    font: inherit;
+    color: #594A46;
+    cursor: pointer;
+}
+
+.tenue-emplacement .tenue-vetement {
+    border: none;
+}
+
+.tenue-sans-haut {
+    width: 100%;
+    margin-top: 8px;
+}
+
+
+/* Sélecteur manuel */
+
+.tenue-selecteur {
+    margin-top: 16px;
+    padding: 14px;
+    background: #FAF6F0;
+    border-radius: 16px;
+}
+
+.tenue-selecteur-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.tenue-filtres {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.tenue-grille-choix {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 10px;
+}
+
+.tenue-choix-vetement {
+    padding: 0;
+    border: none;
+    background: transparent;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+.tenue-voir-plus {
+    display: block;
+    margin: 16px auto 0;
+}
+
+
+/* Inspire-moi */
+
+.inspiration-tenue {
+    padding: 16px;
+    background: #FAF0F4;
+    border-radius: 16px;
+    border: 1px solid #E7C3CE;
+}
+
+.inspiration-tenue summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: #805970;
+}
+
+.inspiration-tenue .tenue-champ {
+    margin: 14px 0;
+}
+
+.inspiration-tenue .save-vetement {
+    width: 100%;
+}
+
+#message-inspiration,
+#message-tenue {
+    font-size: 13px;
+    color: #805970;
+}
+
+
+/* Version iPhone */
+
+@media (max-width: 600px) {
+
+    #tenues {
+        padding: 8px;
+    }
+
+    .tenues-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .tenue-grille-choix {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tenue-filtres {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tenue-details {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .tenues-navigation {
+        gap: 12px;
+    }
+
+}
