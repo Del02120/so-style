@@ -148,3 +148,13 @@
 .vetement-details {
     flex: 1;
 }
+
+/* Dernière utilisation du vêtement */
+
+.vetement-derniere-portee {
+    margin: 8px 0 0;
+    font-size: 0.75rem;
+    color: #88736A;
+    font-style: italic;
+    line-height: 1.4;
+}
