@@ -1,5 +1,5 @@
 
-import { activerRecherche } from "./recherche-vetements.js?v=2";
+import { activerRecherche } from "./recherche-vetements.js?v=3";
 import { renderFicheVetement } from "./fiche-vetement.js?v=2";
 
 import {
@@ -11,7 +11,7 @@ import {
 
 import {
     afficherCartesVetements
-} from "./cartes-vetements.js?v=2";
+} from "./cartes-vetements.js?v=3";
 const groupes = [
 
     {
