@@ -1,0 +1,19 @@
+{
+    "name": "So’Style",
+    "short_name": "So’Style",
+    "id": "./",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#FAF6F0",
+    "theme_color": "#FAF6F0",
+    "lang": "fr",
+    "icons": [
+        {
+            "src": "./icon.png",
+            "sizes": "1254x1254",
+            "type": "image/png",
+            "purpose": "any"
+        }
+    ]
+}
