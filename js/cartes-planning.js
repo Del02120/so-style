@@ -1,4 +1,4 @@
-import { datePlanning } from "./gestion-tenues.js?v=2";
+import { datePlanning } from "./gestion-tenues.js?v=3";
 
 import {
     creerMiniatureVetement,
