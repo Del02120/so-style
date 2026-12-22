@@ -11,7 +11,7 @@ import {
 
 import {
     nomsCategories
-} from "./visuels-tenues.js";
+} from "./visuels-tenues.js?v=1";
 
 
 export function creerInspiration(
