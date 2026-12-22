@@ -1,17 +1,17 @@
 
-import { activerRecherche } from "./recherche-vetements.js?v=3";
-import { renderFicheVetement } from "./fiche-vetement.js?v=2";
+import { activerRecherche } from "./recherche-vetements.js?v=4";
+import { renderFicheVetement } from "./fiche-vetement.js?v=3";
 
 import {
     enregistrerVetement,
     chargerVetements,
     modifierVetement,
     supprimerVetement
-} from "./gestion-vetements.js?v=2";
+} from "./gestion-vetements.js?v=3";
 
 import {
     afficherCartesVetements
-} from "./cartes-vetements.js?v=3";
+} from "./cartes-vetements.js?v=4";
 import { groupesHiver } from "./categories-hiver.js?v=1";
 const groupesSport = [
 
