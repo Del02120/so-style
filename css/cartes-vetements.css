@@ -158,3 +158,18 @@
     font-style: italic;
     line-height: 1.4;
 }
+/* Informations complémentaires Hiver */
+
+.vetement-soleil {
+    display: inline-block;
+    margin-left: 7px;
+    font-size: 0.9rem;
+    vertical-align: middle;
+}
+
+.vetement-styles {
+    margin: 6px 0 0;
+    font-size: 0.75rem;
+    color: #9B667B;
+    line-height: 1.4;
+}
