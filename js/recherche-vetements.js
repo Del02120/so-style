@@ -32,6 +32,28 @@ export function activerRecherche(
         ".dressing-search-results"
     );
 
+    const univers = actions.univers || "sport";
+
+    let filtreSaisons = null;
+
+    if (univers === "hiver") {
+
+        const label = document.createElement("label");
+
+        label.className = "filtre-toutes-saisons";
+
+        filtreSaisons = document.createElement("input");
+
+        filtreSaisons.type = "checkbox";
+
+        label.appendChild(filtreSaisons);
+
+        label.append(" ☀️ Toutes saisons");
+
+        input.after(label);
+
+    }
+    
     let catalogue = null;
 
     let minuteur;
@@ -47,7 +69,7 @@ export function activerRecherche(
 
         const recherche = normaliser(input.value).trim();
 
-        if (!recherche) {
+        if (!recherche && !filtreSaisons?.checked) {
 
             grille.style.display = "";
 
@@ -71,7 +93,7 @@ export function activerRecherche(
 
                 if (!catalogue) {
 
-                    catalogue = chargerVetements()
+                    catalogue = chargerVetements(null, univers)
                         .catch(error => {
 
                             catalogue = null;
@@ -87,27 +109,39 @@ export function activerRecherche(
                 if (actuelle !== revision ||
                     !container.contains(resultats)) return;
 
-                const mots = recherche.split(/\s+/);
+                const mots = recherche.split(/\s+/).filter(Boolean);
 
                 const trouves = vetements.filter(vetement => {
+                    if (filtreSaisons?.checked &&
+                        !vetement.toutes_saisons) {
 
+                        return false;
+
+                    }
+                    
                     const categorie = categories.find(
                         c => c.id === vetement.categorie
                     );
 
                     const texte = normaliser([
 
-                        categorie?.nom,
+    categorie?.nom,
 
-                        vetement.type,
+    vetement.type,
 
-                        vetement.couleur,
+    vetement.couleur,
 
-                        vetement.couleur_secondaire,
+    vetement.couleur_secondaire,
 
-                        vetement.description
+    vetement.description,
 
-                    ].join(" "));
+    ...(vetement.styles || []),
+
+    vetement.toutes_saisons
+        ? "toutes saisons été soleil"
+        : ""
+
+].join(" "));
 
                     return mots.every(
                         mot => texte.includes(mot)
@@ -179,6 +213,11 @@ onDuplicate: actions.onDuplicate,
 
     }
 
-    input.addEventListener("input", lancerRecherche);
+        input.addEventListener("input", lancerRecherche);
+
+    filtreSaisons?.addEventListener(
+        "change",
+        lancerRecherche
+    );
 
 }
