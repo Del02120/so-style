@@ -10,6 +10,22 @@ export function renderFicheVetement(
     options = {}
 ) {
 
+    const univers = options.univers || "sport";
+
+    const civil = univers !== "sport";
+
+    const styles = [
+
+        { id: "decontracte", nom: "Décontracté" },
+
+        { id: "chic", nom: "Chic" },
+
+        { id: "habille", nom: "Habillé" },
+
+        { id: "sportwear", nom: "Sportwear" }
+
+    ];
+    
     const duplication = Boolean(options.duplication);
 
     const modification =
@@ -82,15 +98,17 @@ export function renderFicheVetement(
 
             </select>
 
-            <label for="vetement-type">
-                Coupe / Type
-            </label>
+           <label for="vetement-type">
+    ${civil ? "Type / coupe" : "Coupe / Type"}
+</label>
 
-            <input id="vetement-type"
-                   type="text"
-                   placeholder="Ex. Cintré aux chevilles"
-                   maxlength="100"
-                   required>
+<input id="vetement-type"
+       type="text"
+       placeholder="${civil
+           ? "Ex. Col roulé, coupe large, col V"
+           : "Ex. Cintré aux chevilles"}"
+       maxlength="100"
+       required>
 
             <fieldset class="couleurs-fieldset">
 
@@ -137,8 +155,55 @@ export function renderFicheVetement(
             <textarea id="vetement-description"
                       rows="3"
                       maxlength="500"
-                      placeholder="Ex. Taille haute, poches latérales"></textarea>
+                      placeholder="${civil
+    ? "Ex. Torsadé, satin, imprimé fleuri"
+    : "Ex. Taille haute, poches latérales"}"></textarea>
 
+            ${civil ? `
+
+                <fieldset class="styles-fieldset">
+
+                    <legend>Styles vestimentaires (facultatif)</legend>
+
+                    <div class="styles-options">
+
+                        ${styles.map(style => `
+
+                            <label class="choix-style">
+
+                                <input type="checkbox"
+                                       name="style-vetement"
+                                       value="${style.id}"
+                                    ${vetementExistant?.styles?.includes(style.id)
+                                        ? "checked" : ""}>
+
+                                <span>${style.nom}</span>
+
+                            </label>
+
+                        `).join("")}
+
+                    </div>
+
+                </fieldset>
+
+            ` : ""}
+
+
+            ${univers === "hiver" ? `
+
+                <label class="choix-toutes-saisons">
+
+                    <input type="checkbox"
+                           id="vetement-toutes-saisons"
+                        ${vetementExistant?.toutes_saisons
+                            ? "checked" : ""}>
+
+                    <span>☀️ Peut aussi être porté en été</span>
+
+                </label>
+
+            ` : ""}
             <label for="vetement-photo">
 
                 ${vetementExistant?.photo_path
@@ -295,6 +360,29 @@ ${!modification && options.serie ? `
 
             };
 
+            if (civil) {
+
+                vetement.styles = Array.from(
+
+                    container.querySelectorAll(
+                        'input[name="style-vetement"]:checked'
+                    ),
+
+                    input => input.value
+
+                );
+
+            }
+
+            if (univers === "hiver") {
+
+                vetement.toutesSaisons =
+
+                    container.querySelector(
+                        "#vetement-toutes-saisons"
+                    ).checked;
+
+            }
            onSave(
     vetement,
     event.submitter?.value === "serie"
