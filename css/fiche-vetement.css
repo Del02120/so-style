@@ -126,3 +126,48 @@
     background: #b98094;
     margin-top: 0;
 }
+/* Styles vestimentaires Hiver */
+
+.fiche-vetement .styles-fieldset {
+    border: 1px solid #E8DACE;
+    border-radius: 12px;
+    padding: 14px;
+    min-width: 0;
+}
+
+.styles-fieldset legend {
+    color: #594A46;
+    font-size: 0.9rem;
+}
+
+.styles-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.fiche-vetement .choix-style,
+.fiche-vetement .choix-toutes-saisons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    margin: 0;
+    cursor: pointer;
+}
+
+.fiche-vetement .choix-style input,
+.fiche-vetement .choix-toutes-saisons input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin: 0;
+    accent-color: #B98094;
+}
+
+.fiche-vetement .choix-toutes-saisons {
+    padding: 12px;
+    background: #FAF0E0;
+    border-radius: 10px;
+}
