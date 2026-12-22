@@ -12,7 +12,8 @@ import {
 import {
     afficherCartesVetements
 } from "./cartes-vetements.js?v=3";
-const groupes = [
+import { groupesHiver } from "./categories-hiver.js?v=1";
+const groupesSport = [
 
     {
         nom: "Hauts",
@@ -50,9 +51,7 @@ const groupes = [
 
 ];
 
-const categories = groupes.flatMap(
-    groupe => groupe.categories
-);
+
 
 // Icônes
 
@@ -68,13 +67,24 @@ function icon(name) {
 
 // Page principale du dressing
 
-export function renderDressing(app) {
+export function renderDressing(app, univers = "sport") {
+
+    if (!["sport", "hiver"].includes(univers)) return;
+
+    const groupes = univers === "hiver"
+        ? groupesHiver
+        : groupesSport;
+
+    const categories = groupes.flatMap(
+        groupe => groupe.categories
+    );
 
     app.innerHTML = "";
 
     const container = document.createElement("section");
 
     container.id = "dressing";
+    container.dataset.univers = univers;
 
     app.appendChild(container);
 
@@ -88,7 +98,7 @@ export function renderDressing(app) {
 
             <div class="dressing-header">
 
-                <h2>Mon dressing</h2>
+                <h2>Mon dressing${univers === "hiver" ? " — Hiver" : ""}</h2>
 
                 <button class="add-button" data-add>
     + Ajouter
@@ -139,13 +149,15 @@ export function renderDressing(app) {
 
         activerRecherche(
 
-            container,
+    container,
 
-            categories,
+    categories,
 
-            {
+    {
 
-                onEdit: vetement => {
+        univers: univers,
+
+        onEdit: vetement => {
 
                     showForm(vetement.categorie, vetement);
 
@@ -161,7 +173,7 @@ export function renderDressing(app) {
                 },
                 onDelete: async vetement => {
 
-                    await supprimerVetement(vetement.id);
+                    await supprimerVetement(vetement.id, univers);
 
                 }
 
@@ -209,7 +221,7 @@ export function renderDressing(app) {
 
         try {
 
-            const vetements = await chargerVetements(id);
+            const vetements = await chargerVetements(id, univers);
 
             if (!container.contains(contenu)) return;
 
@@ -236,7 +248,7 @@ export function renderDressing(app) {
 
                     onDelete: async vetement => {
 
-                        await supprimerVetement(vetement.id);
+                        await supprimerVetement(vetement.id, univers);
 
                         if (container.isConnected &&
                             container.contains(contenu)) {
@@ -346,15 +358,17 @@ export function renderDressing(app) {
                     if (vetementExistant && !duplication) {
 
                         enregistre = await modifierVetement(
-                            vetementExistant.id,
-                            vetement
-                        );
+    vetementExistant.id,
+    vetement,
+    univers
+);
 
                     } else {
 
                         enregistre = await enregistrerVetement(
-                            vetement
-                        );
+    vetement,
+    univers
+);
 
                     }
 
@@ -418,9 +432,10 @@ export function renderDressing(app) {
             vetementExistant,
 
             {
-                duplication: duplication,
-                serie: true
-            }
+    duplication: duplication,
+    serie: true,
+    univers: univers
+}
 
         );
 
