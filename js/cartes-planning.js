@@ -3,7 +3,7 @@ import { datePlanning } from "./gestion-tenues.js?v=3";
 import {
     creerMiniatureVetement,
     chargerMiniatures
-} from "./miniatures-tenues.js";
+} from "./miniatures-tenues.js?v=1";
 
 import {
     demanderValidationTenue
