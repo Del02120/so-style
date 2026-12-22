@@ -10,11 +10,11 @@ import {
 
 import {
     afficherCartesPlanning
-} from "./cartes-planning.js?v=2";
+} from "./cartes-planning.js?v=3";
 
 import {
     afficherFormulaireTenue
-} from "./formulaire-tenue.js?v=3";
+} from "./formulaire-tenue.js?v=4";
 
 
 // Obtenir le mois actuel
