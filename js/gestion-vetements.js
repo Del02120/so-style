@@ -9,6 +9,52 @@ const cachePhotos = new Map();
 
 let generationCache = 0;
 
+// Vérifier l'univers du vêtement
+
+function verifierUnivers(univers) {
+
+    if (!["sport", "hiver", "ete"].includes(univers)) {
+
+        throw new Error("Univers incorrect.");
+
+    }
+
+}
+
+
+// Préparer les informations complémentaires
+
+function champsUnivers(vetement, univers) {
+
+    if (univers === "sport") return {};
+
+    const champs = {};
+
+    if (typeof vetement.toutesSaisons === "boolean") {
+
+        champs.toutes_saisons = vetement.toutesSaisons;
+
+    }
+
+    if (Array.isArray(vetement.styles)) {
+
+        champs.styles = [...new Set(
+
+            vetement.styles.filter(style =>
+
+                ["decontracte", "chic", "habille", "sportwear"]
+                    .includes(style)
+
+            )
+
+        )];
+
+    }
+
+    return champs;
+
+}
+
 supabase.auth.onAuthStateChange(event => {
 
     if (event === "SIGNED_OUT") {
@@ -23,7 +69,12 @@ supabase.auth.onAuthStateChange(event => {
 
 // Enregistrer un nouveau vêtement
 
-export async function enregistrerVetement(vetement) {
+export async function enregistrerVetement(
+    vetement,
+    univers = "sport"
+) {
+
+    verifierUnivers(univers);
 
     const { data: auth, error: authError } =
         await supabase.auth.getUser();
@@ -79,7 +130,9 @@ export async function enregistrerVetement(vetement) {
 
             user_id: userId,
 
-            univers: "sport",
+            univers: univers,
+
+...champsUnivers(vetement, univers),
 
             categorie: vetement.categorie,
 
@@ -133,7 +186,12 @@ export async function enregistrerVetement(vetement) {
 
 // Charger les vêtements
 
-export async function chargerVetements(categorie = null) {
+export async function chargerVetements(
+    categorie = null,
+    univers = "sport"
+) {
+
+    verifierUnivers(univers);
 
     const resultat = [];
 
@@ -146,7 +204,7 @@ export async function chargerVetements(categorie = null) {
         let requete = supabase
             .from(TABLE)
             .select("*")
-            .eq("univers", "sport")
+            .eq("univers", univers)
             .order("created_at", {
                 ascending: false
             })
@@ -284,7 +342,13 @@ async function retirerPhoto(chemin) {
 
 // Modifier un vêtement
 
-export async function modifierVetement(id, vetement) {
+export async function modifierVetement(
+    id,
+    vetement,
+    univers = "sport"
+) {
+
+    verifierUnivers(univers);
 
     if (!vetement.type.trim()) {
 
@@ -300,20 +364,27 @@ export async function modifierVetement(id, vetement) {
             .single();
 
     if (lectureError) throw lectureError;
+    if (ancien.univers !== univers) {
 
+        throw new Error("Ce vêtement appartient à un autre univers.");
+
+    }
+    
     const changements = {
 
-        categorie: vetement.categorie,
+    categorie: vetement.categorie,
 
-        type: vetement.type,
+    type: vetement.type,
 
-        couleur: vetement.couleur,
+    couleur: vetement.couleur,
 
-        couleur_secondaire: vetement.couleurSecondaire,
+    couleur_secondaire: vetement.couleurSecondaire,
 
-        description: vetement.description
+    description: vetement.description,
 
-    };
+    ...champsUnivers(vetement, univers)
+
+};
 
     let nouvellePhoto = null;
 
@@ -403,12 +474,18 @@ export async function modifierVetement(id, vetement) {
 
 // Supprimer un vêtement
 
-export async function supprimerVetement(id) {
+export async function supprimerVetement(
+    id,
+    univers = "sport"
+) {
+
+    verifierUnivers(univers);
 
     const { data, error } = await supabase
         .from(TABLE)
         .delete()
         .eq("id", id)
+        .eq("univers", univers)
         .select("id, photo_path")
         .single();
 
