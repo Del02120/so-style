@@ -146,7 +146,25 @@ export async function afficherCartesVetements(
         const titre = document.createElement("h3");
 
         titre.textContent = vetement.type;
+        if (vetement.univers === "hiver" &&
+            vetement.toutes_saisons) {
 
+            const soleil = document.createElement("span");
+
+            soleil.className = "vetement-soleil";
+
+            soleil.textContent = "☀️";
+
+            soleil.title = "Peut aussi être porté en été";
+
+            soleil.setAttribute(
+                "aria-label",
+                "Toutes saisons"
+            );
+
+            titre.appendChild(soleil);
+
+        }
         details.appendChild(titre);
 
 
@@ -201,6 +219,39 @@ export async function afficherCartesVetements(
 
         }
 
+        // Styles vestimentaires
+
+        if (vetement.univers !== "sport" &&
+            vetement.styles?.length) {
+
+            const nomsStyles = {
+
+                decontracte: "Décontracté",
+
+                chic: "Chic",
+
+                habille: "Habillé",
+
+                sportwear: "Sportwear"
+
+            };
+
+            const styles = document.createElement("p");
+
+            styles.className = "vetement-styles";
+
+            styles.textContent = vetement.styles
+
+                .map(style => nomsStyles[style])
+
+                .filter(Boolean)
+
+                .join(" · ");
+
+            details.appendChild(styles);
+
+        }
+        
         // Dernière utilisation du vêtement
 
         const dernierePortee = document.createElement("p");
