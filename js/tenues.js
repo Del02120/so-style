@@ -6,11 +6,11 @@ import {
 
 import {
     afficherCartesTenues
-} from "./cartes-tenues.js";
+} from "./cartes-tenues.js?v=1";
 
 import {
     afficherFormulaireTenue
-} from "./formulaire-tenue.js?v=3";
+} from "./formulaire-tenue.js?v=4";
 
 
 // Obtenir le mois actuel
