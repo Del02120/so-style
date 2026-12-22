@@ -1,7 +1,7 @@
 import {
     creerVisuelVetement,
     chargerVisuels
-} from "./visuels-tenues.js";
+} from "./visuels-tenues.js?v=1";
 
 
 const utilisations = {
