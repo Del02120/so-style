@@ -45,6 +45,19 @@ function icon(name, classe = "menu-icon") {
     `;
 }
 
+// Rubriques disponibles selon l'univers
+
+function rubriqueDisponible(universId, rubriqueId) {
+
+    return universId === "sport" ||
+
+        (
+            universId === "hiver" &&
+            rubriqueId === "dressing"
+        );
+
+}
+
 // Génération des menus
 
 function renderMenus() {
@@ -56,12 +69,15 @@ function renderMenus() {
         if (!panel) return;
 
         panel.innerHTML = Object.entries(rubriques)
-            .map(([key, rubrique]) => `
+    .filter(([key]) =>
+        id === "sport" || key !== "planning"
+    )
+    .map(([key, rubrique]) => `
 
                 <button class="menu-button"
                         data-rubrique="${key}"
                         data-univers="${id}"
-                        ${id !== "sport" ? "disabled" : ""}>
+                        ${!rubriqueDisponible(id, key) ? "disabled" : ""}>
 
                     ${icon(rubrique.icone)}
 
@@ -142,7 +158,7 @@ function showHome() {
 
 async function showRubrique(universId, rubriqueId, moisInitial = null) {
 
-    if (universId !== "sport") return;
+    if (!rubriqueDisponible(universId, rubriqueId)) return;
 
     const rubrique = rubriques[rubriqueId];
 
@@ -167,7 +183,7 @@ async function showRubrique(universId, rubriqueId, moisInitial = null) {
 
             if (!app.contains(loading)) return;
 
-            module.renderDressing(app);
+            module.renderDressing(app, universId);
 
         } catch (error) {
 
