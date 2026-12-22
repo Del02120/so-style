@@ -8,7 +8,7 @@ import {
     nomsCategories,
     creerVisuelVetement,
     chargerVisuels
-} from "./visuels-tenues.js";
+} from "./visuels-tenues.js?v=1";
 
 import { couleurs } from "./couleurs.js";
 
