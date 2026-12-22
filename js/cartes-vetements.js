@@ -1,6 +1,6 @@
 import { couleurs } from "./couleurs.js";
 
-import { chargerPhotos } from "./gestion-vetements.js?v=2";
+import { chargerPhotos } from "./gestion-vetements.js?v=3";
 import { supabase } from "./supabase.js";
 
 // Récupérer les dernières utilisations
