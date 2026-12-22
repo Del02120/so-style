@@ -1,4 +1,4 @@
-import { chargerPhotos } from "./gestion-vetements.js?v=2";
+import { chargerPhotos } from "./gestion-vetements.js?v=3";
 
 import { couleurs } from "./couleurs.js";
 
