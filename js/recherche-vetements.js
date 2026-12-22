@@ -1,6 +1,6 @@
-import { chargerVetements } from "./gestion-vetements.js?v=2";
+import { chargerVetements } from "./gestion-vetements.js?v=3";
 
-import { afficherCartesVetements } from "./cartes-vetements.js?v=3";
+import { afficherCartesVetements } from "./cartes-vetements.js?v=4";
 
 
 function normaliser(texte) {
