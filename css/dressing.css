@@ -179,3 +179,70 @@
     }
 
 }
+/* Univers Hiver */
+
+#dressing[data-univers="hiver"] .dressing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+#dressing[data-univers="hiver"] .dressing-group {
+    grid-column: auto;
+    grid-row: auto;
+    min-width: 0;
+    background: #EBD9DF;
+}
+
+#dressing[data-univers="hiver"] .dressing-group h3 {
+    color: #594A46;
+}
+
+#dressing[data-univers="hiver"] .hauts-legers,
+#dressing[data-univers="hiver"] .integrales,
+#dressing[data-univers="hiver"] .chaussures {
+    background: #E8DACE;
+}
+
+#dressing[data-univers="hiver"] .category-button {
+    background: rgba(255, 255, 255, 0.75);
+    color: #594A46;
+}
+
+#dressing[data-univers="hiver"] .add-button {
+    background: #B98094;
+}
+
+/* Filtre toutes saisons */
+
+.filtre-toutes-saisons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0 20px;
+    font-size: 0.9rem;
+    color: #594A46;
+    cursor: pointer;
+}
+
+.filtre-toutes-saisons input {
+    width: 18px;
+    height: 18px;
+    accent-color: #B98094;
+}
+
+@media (max-width: 1000px) {
+
+    #dressing[data-univers="hiver"] .dressing-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    #dressing[data-univers="hiver"] .dressing-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
